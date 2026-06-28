@@ -1,0 +1,42 @@
+{% load i18n %}
+{% comment %}Signature: the three states of the Khareef day — a Flow-A date+period search.{% endcomment %}
+<form method="get" action="{% url 'caravans:list' %}" x-data="{ p: 'P1' }"
+      class="mx-auto mt-9 w-full max-w-2xl rounded-2xl bg-white/10 p-2.5 ring-1 ring-white/15 backdrop-blur-md">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+
+    <!-- Date -->
+    <label class="sm:flex-1">
+      <span class="sr-only">{% trans "Date" %}</span>
+      <input type="date" name="date"
+             class="h-full w-full rounded-xl border-0 bg-white/90 px-4 py-3 text-ink shadow-sm focus:ring-2 focus:ring-luban-500">
+    </label>
+
+    <!-- Day-state segmented control -->
+    <div class="grid grid-cols-3 gap-1 rounded-xl bg-white/10 p-1" role="radiogroup" aria-label="{% trans 'Time slot' %}">
+      <label class="cursor-pointer rounded-lg px-3 py-2 text-center transition"
+             :class="p === 'P1' ? 'bg-luban-500 text-khareef-900' : 'text-white/85 hover:bg-white/10'">
+        <input type="radio" name="period" value="P1" x-model="p" class="sr-only">
+        <span class="block text-sm font-bold">{% trans "Morning" %}</span>
+        <span class="block font-mono text-xs opacity-80">07–11</span>
+      </label>
+      <label class="cursor-pointer rounded-lg px-3 py-2 text-center transition"
+             :class="p === 'P2' ? 'bg-luban-500 text-khareef-900' : 'text-white/85 hover:bg-white/10'">
+        <input type="radio" name="period" value="P2" x-model="p" class="sr-only">
+        <span class="block text-sm font-bold">{% trans "Day" %}</span>
+        <span class="block font-mono text-xs opacity-80">12–20</span>
+      </label>
+      <label class="cursor-pointer rounded-lg px-3 py-2 text-center transition"
+             :class="p === 'P3' ? 'bg-luban-500 text-khareef-900' : 'text-white/85 hover:bg-white/10'">
+        <input type="radio" name="period" value="P3" x-model="p" class="sr-only">
+        <span class="block text-sm font-bold">{% trans "Night" %}</span>
+        <span class="block font-mono text-xs opacity-80">21+</span>
+      </label>
+    </div>
+
+    <!-- Search -->
+    <button type="submit"
+            class="rounded-xl bg-luban-500 px-6 py-3 font-bold text-khareef-900 transition hover:bg-luban-600 hover:text-white">
+      {% trans "Search" %}
+    </button>
+  </div>
+</form>

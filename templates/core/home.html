@@ -5,41 +5,60 @@
 
 {% block content %}
 <!-- Hero -->
-<section class="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-500 text-white">
-  <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 20% 20%, white 1px, transparent 1px);background-size:28px 28px;"></div>
-  <div class="relative mx-auto max-w-6xl px-4 py-20 md:py-28 text-center">
-    <span class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium">🌧️ {% trans "Salalah Khareef Season" %}</span>
-    <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-tight">
-      {% trans "Your caravan getaway in Salalah" %}
+<section class="relative overflow-hidden bg-khareef-900 text-white">
+  <!-- Khareef atmosphere: fog rising over a mountain ridge -->
+  <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 600"
+       preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="herofog" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.4" stop-color="#102A20" stop-opacity="0"/>
+        <stop offset="1" stop-color="#3F7D60" stop-opacity="0.4"/>
+      </linearGradient>
+      <radialGradient id="heroglow" cx="80%" cy="14%" r="42%">
+        <stop offset="0" stop-color="#C68A3E" stop-opacity="0.22"/>
+        <stop offset="1" stop-color="#C68A3E" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="600" fill="#102A20"/>
+    <rect width="1440" height="600" fill="url(#heroglow)"/>
+    <path d="M0,470 L240,380 L470,455 L700,360 L960,450 L1180,372 L1440,440 L1440,600 L0,600 Z" fill="#163B2D"/>
+    <path d="M0,520 L260,442 L520,516 L760,430 L1020,512 L1260,446 L1440,500 L1440,600 L0,600 Z" fill="#1E4D3A"/>
+    <rect width="1440" height="600" fill="url(#herofog)"/>
+  </svg>
+
+  <div class="relative mx-auto max-w-5xl px-4 py-20 md:py-28 text-center">
+    <span class="inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium ring-1 ring-white/15">
+      {% trans "Salalah Khareef Season" %}
+    </span>
+    <h1 class="mt-6 text-4xl font-bold leading-[1.12] md:text-6xl">
+      {% trans "Your getaway in the Salalah mist" %}
     </h1>
-    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/90">
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/85">
       {% trans "Pick a caravan and a time slot, book in minutes, and enjoy the green misty season with family and friends." %}
     </p>
-    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-      <a href="{% url 'caravans:list' %}" class="inline-flex items-center rounded-full bg-white px-7 py-3 text-base font-bold text-brand-700 shadow-lg hover:bg-stone-100">
-        {% trans "Browse caravans" %}
-      </a>
-      <a href="{% url 'core:contact' %}" class="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-base font-bold text-white hover:bg-white/10">
-        {% trans "Contact us" %}
-      </a>
-    </div>
+
+    {% include "partials/_dayslot_search.html" %}
+
+    <a href="{% url 'caravans:list' %}" class="mt-6 inline-block text-sm font-bold text-luban-100 hover:text-white">
+      {% trans "Browse all caravans" %} →
+    </a>
   </div>
 </section>
 
 <!-- Pricing strip -->
-<section class="border-b border-stone-200 bg-white">
+<section class="border-b border-mist-200 bg-white">
   <div class="mx-auto max-w-6xl px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-    <div class="rounded-xl bg-stone-50 p-5">
-      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_period|omr }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
-      <div class="mt-1 text-sm text-stone-500">{% trans "Single period (4–8 hrs)" %}</div>
+    <div class="rounded-xl bg-mist-50 p-5">
+      <div class="text-2xl text-brand-700"><span class="font-mono font-medium tabular-nums">{{ site.price_period|omr }}</span> <span class="text-sm text-mist-500">{% trans "OMR" %}</span></div>
+      <div class="mt-1 text-sm text-mist-500">{% trans "Single period (4–8 hrs)" %}</div>
     </div>
-    <div class="rounded-xl bg-stone-50 p-5">
-      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_full_day|omr }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
-      <div class="mt-1 text-sm text-stone-500">{% trans "Full day (all periods)" %}</div>
+    <div class="rounded-xl bg-mist-50 p-5">
+      <div class="text-2xl text-brand-700"><span class="font-mono font-medium tabular-nums">{{ site.price_full_day|omr }}</span> <span class="text-sm text-mist-500">{% trans "OMR" %}</span></div>
+      <div class="mt-1 text-sm text-mist-500">{% trans "Full day (all periods)" %}</div>
     </div>
-    <div class="rounded-xl bg-stone-50 p-5">
-      <div class="text-2xl font-extrabold text-brand-700">{{ site.deposit_amount|omr }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
-      <div class="mt-1 text-sm text-stone-500">{% trans "Refundable deposit" %}</div>
+    <div class="rounded-xl bg-mist-50 p-5">
+      <div class="text-2xl text-brand-700"><span class="font-mono font-medium tabular-nums">{{ site.deposit_amount|omr }}</span> <span class="text-sm text-mist-500">{% trans "OMR" %}</span></div>
+      <div class="mt-1 text-sm text-mist-500">{% trans "Refundable deposit" %}</div>
     </div>
   </div>
 </section>

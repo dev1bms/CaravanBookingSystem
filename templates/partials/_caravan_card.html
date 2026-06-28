@@ -51,8 +51,8 @@
     <div class="mt-4 flex items-end justify-between border-t border-stone-100 pt-3">
       <div>
         <span class="text-xs text-stone-500">{% trans "from" %}</span>
-        <div class="text-lg font-extrabold text-brand-700">
-          {{ site.price_period|omr }} <span class="text-xs font-medium text-stone-500">{% trans "OMR / period" %}</span>
+        <div class="text-lg text-brand-700">
+          <span class="font-mono font-medium tabular-nums">{{ site.price_period|omr }}</span> <span class="text-xs text-mist-500">{% trans "OMR / period" %}</span>
         </div>
       </div>
       <span class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 group-hover:bg-brand-600 group-hover:text-white">

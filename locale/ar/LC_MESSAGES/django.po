@@ -1198,3 +1198,18 @@ msgstr "إرسال التقييم"
 
 msgid "Skip to content"
 msgstr "تخطّي إلى المحتوى"
+
+msgid "Your getaway in the Salalah mist"
+msgstr "عطلتك وسط ضباب صلالة"
+
+msgid "Morning"
+msgstr "صباح"
+
+msgid "Day"
+msgstr "نهار"
+
+msgid "Night"
+msgstr "ليل"
+
+msgid "Browse all caravans"
+msgstr "تصفّح كل الكرفانات"
