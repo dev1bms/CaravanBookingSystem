@@ -1,0 +1,20 @@
+# Caravan Day — Python dependencies
+# Tested with Python 3.14 + Django 6.0 in the project virtualenv.
+
+Django>=6.0,<6.1
+python-dotenv>=1.0
+Pillow>=11.0          # ImageField support (CaravanImage)
+
+# Testing
+pytest>=8.0
+pytest-django>=4.9
+
+# Dev convenience (optional)
+django-extensions>=3.2
+
+# Production static serving (used in config.settings.prod)
+whitenoise>=6.6
+
+# --- Production database (not installed in the SQLite dev setup) ---
+# When deploying against PostgreSQL, also install:
+#   psycopg[binary]>=3.2
