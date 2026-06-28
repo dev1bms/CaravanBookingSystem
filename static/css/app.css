@@ -57,3 +57,42 @@ h1, h2 { font-family: var(--font-display); }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---- Flatpickr date picker — brand theme (khareef + luban, mono days) ---- */
+.flatpickr-calendar {
+  border-radius: 0.9rem;
+  border: 1px solid var(--mist-200);
+  box-shadow: 0 14px 36px rgba(16, 42, 32, 0.18);
+  font-family: var(--font-sans);
+}
+.flatpickr-current-month,
+.flatpickr-monthDropdown-months,
+.flatpickr-weekday {
+  color: var(--khareef-700);
+  font-weight: 600;
+}
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg { fill: var(--khareef-700); }
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg { fill: var(--luban-600); }
+.flatpickr-day {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border-radius: 0.5rem;
+}
+.flatpickr-day:hover,
+.flatpickr-day:focus { background: var(--khareef-100); border-color: var(--khareef-100); }
+.flatpickr-day.today { border-color: var(--khareef-500); color: var(--khareef-700); }
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.selected:focus {
+  background: var(--luban-500);
+  border-color: var(--luban-500);
+  color: var(--khareef-900);
+  font-weight: 700;
+}
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay { color: var(--mist-500); }
+.flatpickr-day.flatpickr-disabled:hover { background: transparent; }

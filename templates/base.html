@@ -43,6 +43,7 @@
   <script src="https://unpkg.com/htmx.org@2.0.3"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <meta name="theme-color" content="#1E4D3A">
@@ -76,6 +77,29 @@
   <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
 
   {% include "partials/_footer.html" %}
+
+  {# Branded, localized date picker (replaces the native calendar). #}
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ar.js"></script>
+  <script>
+    (function () {
+      if (!window.flatpickr) return;
+      var isAr = (document.documentElement.lang || 'ar').indexOf('ar') === 0;
+      flatpickr('input[type=date]', {
+        dateFormat: 'Y-m-d',          // value stays ISO for the server
+        altInput: true,               // friendly display for the user
+        altFormat: isAr ? 'j F Y' : 'D, j M Y',
+        minDate: 'today',             // past dates aren't bookable
+        disableMobile: true,          // force the themed picker, not the native one
+        locale: isAr ? 'ar' : 'default',
+        // Keep HTMX's change-triggered availability working on the real input.
+        onChange: function (sel, str, fp) {
+          fp.input.dispatchEvent(new Event('change', { bubbles: true }));
+        },
+      });
+    })();
+  </script>
+
   {% block extra_body %}{% endblock %}
 </body>
 </html>
