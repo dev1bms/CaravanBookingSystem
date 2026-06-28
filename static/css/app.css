@@ -1,0 +1,59 @@
+/* Caravan Day — design foundation (frontend Phase 1).
+   Loaded after Tailwind in base.html. Tokens mirror the Tailwind config so they
+   can be used in plain CSS too. */
+
+:root {
+  --khareef-900: #102A20;
+  --khareef-700: #1E4D3A;
+  --khareef-600: #2C6149;
+  --khareef-500: #3F7D60;
+  --khareef-100: #DCEAE2;
+  --mist-50:  #F2F5F2;
+  --mist-200: #D6DFD9;
+  --mist-500: #6B786F;
+  --mist-700: #3A463F;
+  --luban-500: #C68A3E;
+  --luban-100: #F2E3C9;
+  --dusk-600: #33414F;
+  --ink: #14241D;
+
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans:    "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+}
+
+/* Display face on page + section titles only — card titles (h3) stay in the
+   body face, keeping the Kufic display "with restraint". */
+h1, h2 { font-family: var(--font-display); }
+
+/* Visible keyboard focus everywhere. :focus-visible keeps it off mouse clicks. */
+:focus-visible {
+  outline: 2px solid var(--khareef-700);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Skip link — off-screen until focused via keyboard. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -3.5rem;
+  z-index: 60;
+  background: var(--khareef-700);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.6rem;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

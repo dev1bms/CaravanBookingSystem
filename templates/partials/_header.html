@@ -10,9 +10,9 @@
 
       <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="{% url 'core:home' %}" class="hover:text-brand-700">{% trans "Home" %}</a>
-        <a href="{% url 'caravans:list' %}" class="hover:text-brand-700">{% trans "Caravans" %}</a>
-        <a href="{% url 'core:contact' %}" class="hover:text-brand-700">{% trans "Contact" %}</a>
+        <a href="{% url 'core:home' %}" class="hover:text-brand-700"{% if request.resolver_match.view_name == 'core:home' %} aria-current="page"{% endif %}>{% trans "Home" %}</a>
+        <a href="{% url 'caravans:list' %}" class="hover:text-brand-700"{% if request.resolver_match.view_name == 'caravans:list' %} aria-current="page"{% endif %}>{% trans "Caravans" %}</a>
+        <a href="{% url 'core:contact' %}" class="hover:text-brand-700"{% if request.resolver_match.view_name == 'core:contact' %} aria-current="page"{% endif %}>{% trans "Contact" %}</a>
       </nav>
 
       <div class="flex items-center gap-3">
@@ -49,9 +49,9 @@
   <!-- Mobile menu -->
   <div x-show="open" x-cloak class="md:hidden border-t border-stone-200 bg-white">
     <nav class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1 text-sm font-medium">
-      <a href="{% url 'core:home' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Home" %}</a>
-      <a href="{% url 'caravans:list' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Caravans" %}</a>
-      <a href="{% url 'core:contact' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Contact" %}</a>
+      <a href="{% url 'core:home' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100"{% if request.resolver_match.view_name == 'core:home' %} aria-current="page"{% endif %}>{% trans "Home" %}</a>
+      <a href="{% url 'caravans:list' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100"{% if request.resolver_match.view_name == 'caravans:list' %} aria-current="page"{% endif %}>{% trans "Caravans" %}</a>
+      <a href="{% url 'core:contact' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100"{% if request.resolver_match.view_name == 'core:contact' %} aria-current="page"{% endif %}>{% trans "Contact" %}</a>
       {% if user.is_authenticated %}
         <a href="{% url 'accounts:account' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "My account" %}</a>
       {% else %}

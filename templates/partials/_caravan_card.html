@@ -8,9 +8,19 @@
         <img src="{{ img.image.url }}" alt="{{ caravan.display_name }}"
              class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
       {% else %}
-        <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-100 to-brand-300">
-          <span class="text-5xl opacity-70">🏕️</span>
-        </div>
+        <svg class="h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"
+             role="img" aria-label="{{ caravan.display_name }}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fog{{ caravan.pk }}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#93BBA6"/><stop offset="1" stop-color="#DCEAE2"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#fog{{ caravan.pk }})"/>
+          <circle cx="300" cy="78" r="26" fill="#F2E3C9" opacity="0.85"/>
+          <path d="M0,205 L70,150 L140,193 L210,128 L280,182 L340,140 L400,178 L400,300 L0,300 Z" fill="#3F7D60" opacity="0.55"/>
+          <rect y="150" width="400" height="46" fill="#F2F5F2" opacity="0.35"/>
+          <path d="M0,242 L80,202 L160,236 L240,192 L320,232 L400,206 L400,300 L0,300 Z" fill="#1E4D3A" opacity="0.7"/>
+        </svg>
       {% endif %}
     {% endwith %}
     {% with avg=caravan.average_rating %}

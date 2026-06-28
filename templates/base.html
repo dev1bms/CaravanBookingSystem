@@ -9,21 +9,32 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Khareef palette (frontend Phase 1). brand.* is kept as an alias of
+    // khareef.* so every existing brand-* class keeps working unchanged.
+    const khareef = {
+      50: '#EEF4F0', 100: '#DCEAE2', 200: '#BBD3C6', 300: '#93BBA6', 400: '#5F9A7D',
+      500: '#3F7D60', 600: '#2C6149', 700: '#1E4D3A', 800: '#163B2D', 900: '#102A20',
+    };
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7',
-              400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857',
-              800: '#065f46', 900: '#064e3b',
-            },
+            khareef,
+            brand: khareef,
+            mist: { 50: '#F2F5F2', 100: '#E8EDE9', 200: '#D6DFD9', 500: '#6B786F', 700: '#3A463F' },
+            luban: { 100: '#F2E3C9', 500: '#C68A3E', 600: '#A9722E' },
+            dusk: { 600: '#33414F' },
+            ink: '#14241D',
           },
-          fontFamily: { sans: ['Tajawal', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            display: ['"Reem Kufi"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+            sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', '"IBM Plex Sans Arabic"', 'ui-monospace', 'monospace'],
+          },
         },
       },
     };
@@ -32,9 +43,20 @@
   <script src="https://unpkg.com/htmx.org@2.0.3"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <meta name="theme-color" content="#1E4D3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Caravan Day">
+  <meta property="og:locale" content="ar_OM">
+  <meta property="og:title" content="{% block og_title %}{% trans 'Caravan Day — Salalah Khareef' %}{% endblock %}">
+  <meta property="og:description" content="{% trans 'Book caravans for the Salalah Khareef season.' %}">
+  <meta name="twitter:card" content="summary">
+
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen bg-stone-50 text-stone-800 font-sans antialiased flex flex-col">
+<body class="min-h-screen bg-mist-50 text-ink font-sans antialiased flex flex-col">
+  <a href="#main" class="skip-link">{% trans "Skip to content" %}</a>
   {% include "partials/_header.html" %}
 
   {% if messages %}
@@ -51,7 +73,7 @@
     </div>
   {% endif %}
 
-  <main class="flex-1">{% block content %}{% endblock %}</main>
+  <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
 
   {% include "partials/_footer.html" %}
   {% block extra_body %}{% endblock %}
