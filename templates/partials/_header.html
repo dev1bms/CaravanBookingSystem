@@ -1,0 +1,68 @@
+{% load i18n %}
+<header x-data="{ open: false }" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-stone-200">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="{% url 'core:home' %}" class="flex items-center gap-2 shrink-0">
+        <span class="text-2xl">🏕️</span>
+        <span class="text-lg font-extrabold text-brand-700">{% trans "Caravan Day" %}</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="{% url 'core:home' %}" class="hover:text-brand-700">{% trans "Home" %}</a>
+        <a href="{% url 'caravans:list' %}" class="hover:text-brand-700">{% trans "Caravans" %}</a>
+        <a href="{% url 'core:contact' %}" class="hover:text-brand-700">{% trans "Contact" %}</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Language switcher -->
+        <form action="{% url 'set_language' %}" method="post" class="hidden sm:flex items-center rounded-full border border-stone-200 overflow-hidden text-xs">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" name="language" value="ar"
+            class="px-3 py-1.5 {% if LANGUAGE_CODE == 'ar' %}bg-brand-600 text-white{% else %}text-stone-600 hover:bg-stone-100{% endif %}">العربية</button>
+          <button type="submit" name="language" value="en"
+            class="px-3 py-1.5 {% if LANGUAGE_CODE == 'en' %}bg-brand-600 text-white{% else %}text-stone-600 hover:bg-stone-100{% endif %}">EN</button>
+        </form>
+
+        <!-- Account -->
+        {% if user.is_authenticated %}
+          <a href="/accounts/" class="hidden sm:inline-block text-sm font-medium hover:text-brand-700">{% trans "My account" %}</a>
+        {% else %}
+          <a href="/accounts/login/" class="hidden sm:inline-block text-sm font-medium hover:text-brand-700">{% trans "Sign in" %}</a>
+        {% endif %}
+
+        <a href="{% url 'caravans:list' %}" class="hidden sm:inline-flex items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-bold text-white hover:bg-brand-700">
+          {% trans "Book now" %}
+        </a>
+
+        <!-- Mobile toggle -->
+        <button @click="open = !open" class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-stone-600 hover:bg-stone-100" aria-label="{% trans 'Menu' %}">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div x-show="open" x-cloak class="md:hidden border-t border-stone-200 bg-white">
+    <nav class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1 text-sm font-medium">
+      <a href="{% url 'core:home' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Home" %}</a>
+      <a href="{% url 'caravans:list' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Caravans" %}</a>
+      <a href="{% url 'core:contact' %}" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Contact" %}</a>
+      {% if user.is_authenticated %}
+        <a href="/accounts/" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "My account" %}</a>
+      {% else %}
+        <a href="/accounts/login/" class="rounded-lg px-3 py-2 hover:bg-stone-100">{% trans "Sign in" %}</a>
+      {% endif %}
+      <form action="{% url 'set_language' %}" method="post" class="flex gap-2 px-3 py-2">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit" name="language" value="ar" class="rounded-full border border-stone-200 px-3 py-1 {% if LANGUAGE_CODE == 'ar' %}bg-brand-600 text-white{% endif %}">العربية</button>
+        <button type="submit" name="language" value="en" class="rounded-full border border-stone-200 px-3 py-1 {% if LANGUAGE_CODE == 'en' %}bg-brand-600 text-white{% endif %}">EN</button>
+      </form>
+    </nav>
+  </div>
+</header>
+<style>[x-cloak]{display:none!important}</style>

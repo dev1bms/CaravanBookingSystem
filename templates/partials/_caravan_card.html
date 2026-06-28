@@ -1,0 +1,53 @@
+{% load i18n %}
+{# Expects: caravan (Caravan), site (SiteSettings, from context processor) #}
+<a href="{{ caravan.get_absolute_url }}"
+   class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+  <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
+    {% with img=caravan.primary_image %}
+      {% if img %}
+        <img src="{{ img.image.url }}" alt="{{ caravan.display_name }}"
+             class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+      {% else %}
+        <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-100 to-brand-300">
+          <span class="text-5xl opacity-70">🏕️</span>
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% with avg=caravan.average_rating %}
+      {% if avg %}
+        <span class="absolute top-3 end-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-stone-700 shadow">
+          ⭐ {{ avg|floatformat:1 }}
+        </span>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="flex flex-1 flex-col p-4">
+    <h3 class="text-base font-bold text-stone-900 group-hover:text-brand-700">{{ caravan.display_name }}</h3>
+    {% if caravan.location %}
+      <p class="mt-1 text-sm text-stone-500">📍 {{ caravan.location }}</p>
+    {% endif %}
+
+    {% if caravan.amenities.all %}
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {% for amenity in caravan.amenities.all|slice:":3" %}
+          <span class="rounded-full bg-stone-100 px-2.5 py-1 text-xs text-stone-600">
+            {% if amenity.icon %}{{ amenity.icon }} {% endif %}{{ amenity.display_name }}
+          </span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="mt-4 flex items-end justify-between border-t border-stone-100 pt-3">
+      <div>
+        <span class="text-xs text-stone-500">{% trans "from" %}</span>
+        <div class="text-lg font-extrabold text-brand-700">
+          {{ site.price_period|floatformat:3 }} <span class="text-xs font-medium text-stone-500">{% trans "OMR / period" %}</span>
+        </div>
+      </div>
+      <span class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 group-hover:bg-brand-600 group-hover:text-white">
+        {% trans "View" %} →
+      </span>
+    </div>
+  </div>
+</a>

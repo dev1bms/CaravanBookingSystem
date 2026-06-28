@@ -3,7 +3,12 @@
 from django.db import models
 from django.db.models import Avg
 from django.urls import reverse
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
+
+
+def _is_english() -> bool:
+    return (get_language() or "").startswith("en")
 
 
 class Amenity(models.Model):
@@ -29,6 +34,11 @@ class Amenity(models.Model):
 
     def __str__(self) -> str:
         return self.name_en or self.name
+
+    @property
+    def display_name(self) -> str:
+        """Name in the active language (Arabic by default)."""
+        return self.name_en if _is_english() else self.name
 
 
 class Caravan(models.Model):
@@ -60,6 +70,18 @@ class Caravan(models.Model):
 
     def __str__(self) -> str:
         return self.name_en or self.name
+
+    @property
+    def display_name(self) -> str:
+        """Name in the active language (Arabic by default)."""
+        return self.name_en if _is_english() else self.name
+
+    @property
+    def display_description(self) -> str:
+        """Description in the active language (Arabic by default)."""
+        if _is_english():
+            return self.description_en or self.description
+        return self.description or self.description_en
 
     def get_absolute_url(self) -> str:
         return reverse("caravans:detail", kwargs={"slug": self.slug})

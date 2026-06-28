@@ -95,8 +95,8 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
-                # Phase 2: uncomment to expose SiteSettings to every template.
-                # "apps.core.context_processors.site_settings",
+                # Exposes the SiteSettings singleton to every template as `site`.
+                "apps.core.context_processors.site_settings",
             ],
         },
     },

@@ -1,0 +1,47 @@
+{% load i18n %}
+<footer class="mt-16 bg-stone-900 text-stone-300">
+  <div class="mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🏕️</span>
+        <span class="text-lg font-extrabold text-white">{% trans "Caravan Day" %}</span>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-stone-400">
+        {% trans "Book caravans for the Salalah Khareef season — for families, couples and friends." %}
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold text-white">{% trans "Explore" %}</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="{% url 'core:home' %}" class="hover:text-white">{% trans "Home" %}</a></li>
+        <li><a href="{% url 'caravans:list' %}" class="hover:text-white">{% trans "Caravans" %}</a></li>
+        <li><a href="{% url 'core:contact' %}" class="hover:text-white">{% trans "Contact" %}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold text-white">{% trans "Get in touch" %}</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        {% if site.contact_phone %}<li>📞 <a href="tel:{{ site.contact_phone }}" class="hover:text-white" dir="ltr">{{ site.contact_phone }}</a></li>{% endif %}
+        {% if site.contact_email %}<li>✉️ <a href="mailto:{{ site.contact_email }}" class="hover:text-white">{{ site.contact_email }}</a></li>{% endif %}
+      </ul>
+      <div class="mt-4 flex items-center gap-3">
+        {% if site.whatsapp_number %}
+          <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="rounded-full bg-stone-800 p-2 hover:bg-brand-600" title="WhatsApp">💬</a>
+        {% endif %}
+        {% if site.instagram_url %}
+          <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" class="rounded-full bg-stone-800 p-2 hover:bg-brand-600" title="Instagram">📷</a>
+        {% endif %}
+        {% if site.tiktok_url %}
+          <a href="{{ site.tiktok_url }}" target="_blank" rel="noopener" class="rounded-full bg-stone-800 p-2 hover:bg-brand-600" title="TikTok">🎵</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-stone-800">
+    <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-stone-500">
+      © {% now "Y" %} {% trans "Caravan Day" %}. {% trans "All rights reserved." %}
+    </div>
+  </div>
+</footer>

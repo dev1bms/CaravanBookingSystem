@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Caravan Day — Salalah Khareef" %}{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-500 text-white">
+  <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 20% 20%, white 1px, transparent 1px);background-size:28px 28px;"></div>
+  <div class="relative mx-auto max-w-6xl px-4 py-20 md:py-28 text-center">
+    <span class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium">🌧️ {% trans "Salalah Khareef Season" %}</span>
+    <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-tight">
+      {% trans "Your caravan getaway in Salalah" %}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/90">
+      {% trans "Pick a caravan and a time slot, book in minutes, and enjoy the green misty season with family and friends." %}
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="{% url 'caravans:list' %}" class="inline-flex items-center rounded-full bg-white px-7 py-3 text-base font-bold text-brand-700 shadow-lg hover:bg-stone-100">
+        {% trans "Browse caravans" %}
+      </a>
+      <a href="{% url 'core:contact' %}" class="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-base font-bold text-white hover:bg-white/10">
+        {% trans "Contact us" %}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing strip -->
+<section class="border-b border-stone-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+    <div class="rounded-xl bg-stone-50 p-5">
+      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_period|floatformat:3 }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
+      <div class="mt-1 text-sm text-stone-500">{% trans "Single period (4–8 hrs)" %}</div>
+    </div>
+    <div class="rounded-xl bg-stone-50 p-5">
+      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_full_day|floatformat:3 }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
+      <div class="mt-1 text-sm text-stone-500">{% trans "Full day (all periods)" %}</div>
+    </div>
+    <div class="rounded-xl bg-stone-50 p-5">
+      <div class="text-2xl font-extrabold text-brand-700">{{ site.deposit_amount|floatformat:3 }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
+      <div class="mt-1 text-sm text-stone-500">{% trans "Refundable deposit" %}</div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured caravans -->
+<section class="mx-auto max-w-6xl px-4 py-14">
+  <div class="flex items-end justify-between">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">{% trans "Featured caravans" %}</h2>
+      <p class="mt-1 text-stone-500">{% trans "Handpicked spots for the season." %}</p>
+    </div>
+    <a href="{% url 'caravans:list' %}" class="hidden sm:inline-block text-sm font-bold text-brand-700 hover:underline">{% trans "View all" %} →</a>
+  </div>
+
+  {% if featured_caravans %}
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for caravan in featured_caravans %}
+        {% include "partials/_caravan_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-8 rounded-xl border border-dashed border-stone-300 p-8 text-center text-stone-500">
+      {% trans "No caravans available yet. Please check back soon." %}
+    </p>
+  {% endif %}
+</section>
+
+<!-- How it works -->
+<section class="bg-white border-t border-stone-200">
+  <div class="mx-auto max-w-6xl px-4 py-14">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-center text-stone-900">{% trans "How it works" %}</h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      <div class="text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-2xl">🗓️</div>
+        <h3 class="mt-4 font-bold">{% trans "1. Choose & pick a slot" %}</h3>
+        <p class="mt-2 text-sm text-stone-500">{% trans "Select a caravan, a date, and a morning, day or night period — or the full day." %}</p>
+      </div>
+      <div class="text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-2xl">💳</div>
+        <h3 class="mt-4 font-bold">{% trans "2. Reserve with a deposit" %}</h3>
+        <p class="mt-2 text-sm text-stone-500">{% trans "Pay by cash or bank transfer. A refundable deposit secures your booking." %}</p>
+      </div>
+      <div class="text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-2xl">✅</div>
+        <h3 class="mt-4 font-bold">{% trans "3. Get confirmed" %}</h3>
+        <p class="mt-2 text-sm text-stone-500">{% trans "We confirm your booking and send the details over WhatsApp." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
