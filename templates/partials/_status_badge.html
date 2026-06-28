@@ -1,0 +1,6 @@
+{# Expects: status (code), label (display) #}
+<span class="inline-block rounded-full px-3 py-1 text-xs font-bold
+  {% if status == 'PENDING' %}bg-amber-50 text-amber-700
+  {% elif status == 'CONFIRMED' %}bg-emerald-50 text-emerald-700
+  {% elif status == 'COMPLETED' %}bg-stone-100 text-stone-700
+  {% else %}bg-red-50 text-red-700{% endif %}">{{ label }}</span>

@@ -13,10 +13,8 @@ urlpatterns = [
     path("", include("apps.core.urls")),
     path("caravans/", include("apps.caravans.urls")),
     path("book/", include("apps.bookings.urls")),
+    path("accounts/", include("apps.accounts.urls")),
 ]
-
-# Wired in later phases:
-#   path("accounts/", include("apps.accounts.urls")),   # Phase 4
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
