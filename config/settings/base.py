@@ -63,10 +63,8 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 # --------------------------------------------------------------------------- #
 # Custom user model
 # --------------------------------------------------------------------------- #
-# IMPORTANT (Phase 1): uncomment the line below the moment accounts.User exists,
-# and BEFORE the very first `migrate`. Setting it now (Phase 0) would make
-# `manage.py check` fail because the model does not exist yet.
-# AUTH_USER_MODEL = "accounts.User"
+# Custom user model — set BEFORE the very first `migrate` (accounts.User now exists).
+AUTH_USER_MODEL = "accounts.User"
 
 
 # --------------------------------------------------------------------------- #
