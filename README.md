@@ -1,120 +1,223 @@
 # Caravan Day — Caravan Booking System
 
-A bilingual (Arabic-default RTL / English) website to browse and book caravans for the
-**Salalah Khareef** season. Customers pick a caravan and a time slot for a date; staff
-confirm or reject bookings. A refundable deposit is collected, and customers can review a
-caravan after their booking completes.
+A bilingual (Arabic-default RTL / English) website to **browse and book caravans** for the
+**Salalah Khareef** season. Customers pick a caravan and a time slot for a date; staff confirm
+or reject bookings. A refundable deposit is collected, and customers can review a caravan after
+their stay.
 
-Built with **Django 6 + Django Templates + Tailwind (CDN) + HTMX + Alpine.js**. Currency is
-the Omani Rial (OMR, 3 decimals); timezone is `Asia/Muscat`.
+Built with **Python + Django 6 + Tailwind CSS + HTMX + Alpine.js**. Currency is the Omani Rial
+(OMR); timezone is `Asia/Muscat`.
 
-> **Stack note:** dev runs on **SQLite** (zero-config). The schema and code are
-> PostgreSQL-ready — set `DB_ENGINE=postgres` to switch (see below). The critical
-> no-double-booking guarantee uses a partial unique index that works on both.
-
----
-
-## Features
-
-- Browse caravans (cards, gallery, amenities, location/map, reviews + average rating).
-- **Two booking flows:** pick a date+period to see free caravans (Flow A), or pick a caravan
-  to see its free periods (Flow B). Alternatives suggested on conflict.
-- **Strict no-double-booking** via atomic slot rows + a DB partial unique constraint, proven
-  by a real concurrency test.
-- Booking hold (PENDING locks slots for `hold_minutes`, auto-released by a management command).
-- Deposit lifecycle (HELD → REFUNDED / FORFEITED) and booking lifecycle state machine.
-- Customer accounts (signup/login, "my bookings").
-- Manual payment (cash / bank transfer) + a prefilled WhatsApp `wa.me` link.
-- Reviews (after completion, one per booking, admin-moderated).
-- Custom **staff dashboard** (`/dashboard/`) for the full operational loop.
-- Django Admin for power users.
-- i18n: Arabic default (RTL) with an English toggle; full Arabic translation catalog.
+> **No database setup needed to start.** Development runs on **SQLite**, a tiny file-based
+> database that's created automatically — you don't have to install anything extra. (The code is
+> also PostgreSQL-ready for production; see [DEPLOYMENT.md](DEPLOYMENT.md).)
 
 ---
 
-## Quick start (local dev)
+## What's inside
 
-Requires Python 3.12+ (tested on 3.14). A virtualenv at `.venv` is assumed.
+- Browse caravans — gallery, amenities, location/map, reviews & average rating.
+- Book a caravan for a morning / day / night period, or the whole day.
+- **Strict no-double-booking** (the same slot can never be booked twice).
+- Customer accounts ("my bookings"), manual payment (cash / bank transfer) + a ready-to-send
+  WhatsApp message link.
+- Reviews after your stay (admin-approved).
+- A staff **dashboard** to run the day-to-day operations, plus the Django admin.
+- Arabic by default (right-to-left) with a one-click English toggle.
+
+---
+
+## 🚀 Run it on your computer (step by step)
+
+This guide is written for **beginners**. Follow the steps in order. Commands are shown for
+**macOS / Linux** and for **Windows** — use the ones for your system.
+
+### Step 1 — Install Python
+
+You need **Python 3.12 or newer**.
+
+1. Check if you already have it. Open a terminal (macOS: *Terminal* app · Windows: *PowerShell*)
+   and run:
+
+   ```bash
+   python3 --version      # macOS / Linux
+   python --version       # Windows
+   ```
+
+   If you see `Python 3.12.x` (or higher), you're good. If you get an error or an older version,
+   download and install Python from **https://www.python.org/downloads/**.
+
+   > **Windows tip:** during installation, tick the box **"Add Python to PATH"**. This lets you
+   > run `python` from any terminal.
+
+### Step 2 — Get the project on your computer
+
+If you already have the project folder, just open a terminal **inside that folder** and skip
+ahead. Otherwise, if you have the repository link:
 
 ```bash
-# 1. Install dependencies
-.venv/bin/python -m pip install -r requirements.txt
-
-# 2. Environment
-cp .env.example .env            # then edit SECRET_KEY etc.
-
-# 3. Database (SQLite by default) + seed data
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_caravans        # SiteSettings + 10 sample caravans
-.venv/bin/python manage.py createsuperuser      # for /admin and /dashboard
-
-# 4. Run
-.venv/bin/python manage.py runserver
+git clone <REPOSITORY_URL>
+cd CaravanBookingSystem
 ```
 
-Visit:
-- `/` — home (Arabic by default)
-- `/caravans/` — browse & book
-- `/accounts/login/`, `/accounts/signup/` — customer area
-- `/dashboard/` — staff dashboard (staff users)
-- `/admin/` — Django admin
+(If you don't have Git, you can download the project as a ZIP, unzip it, then `cd` into the
+folder.)
+
+### Step 3 — Create a "virtual environment"
+
+A virtual environment is a private folder that holds this project's libraries so they don't mix
+with the rest of your system. Create one called `.venv`:
+
+```bash
+python3 -m venv .venv      # macOS / Linux
+python -m venv .venv       # Windows
+```
+
+Now **activate** it (do this every time you work on the project):
+
+```bash
+source .venv/bin/activate        # macOS / Linux
+.venv\Scripts\Activate.ps1       # Windows (PowerShell)
+```
+
+After activating, your terminal prompt shows `(.venv)` at the start. From now on, `python` and
+`pip` point to this environment.
+
+> To leave the environment later, just type `deactivate`.
+
+### Step 4 — Install the project's libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+This installs Django and the other tools the project needs. It runs once (and again only if the
+libraries change).
+
+### Step 5 — Create your settings file
+
+The project reads some settings from a file called `.env`. Copy the provided example:
+
+```bash
+cp .env.example .env       # macOS / Linux
+copy .env.example .env     # Windows
+```
+
+The default values are fine for running locally — you don't need to change anything to get
+started.
+
+### Step 6 — Set up the database and add sample data
+
+```bash
+python manage.py migrate          # creates the database tables
+python manage.py seed_caravans    # adds settings + 10 sample caravans
+```
+
+`migrate` creates the SQLite database file (`db.sqlite3`) automatically.
+
+### Step 7 — Create your admin account
+
+This account lets you into the staff dashboard and the Django admin:
+
+```bash
+python manage.py createsuperuser
+```
+
+It will ask for a username and password (the email is optional). Remember them!
+
+### Step 8 — Start the website
+
+```bash
+python manage.py runserver
+```
+
+Leave this running. You'll see a message like `Starting development server at
+http://127.0.0.1:8000/`.
+
+### Step 9 — Open it in your browser
+
+Go to **http://127.0.0.1:8000/**
+
+| Page | Address |
+|---|---|
+| Home | http://127.0.0.1:8000/ |
+| Browse & book caravans | http://127.0.0.1:8000/caravans/ |
+| Sign up / log in | http://127.0.0.1:8000/accounts/login/ |
+| **Staff dashboard** (log in with your admin account) | http://127.0.0.1:8000/dashboard/ |
+| Django admin | http://127.0.0.1:8000/admin/ |
+
+To stop the server, go back to the terminal and press **Ctrl + C**.
+
+### Coming back later
+
+Next time you want to run the project, you only need two commands:
+
+```bash
+source .venv/bin/activate   # (Windows: .venv\Scripts\Activate.ps1)
+python manage.py runserver
+```
+
+---
+
+## 🛠️ Common problems
+
+| Problem | Fix |
+|---|---|
+| `python` / `pip` "command not found" | Make sure Python is installed and (on Windows) "Add to PATH" was ticked. Try `python3` instead of `python` on macOS/Linux. |
+| `.venv\Scripts\Activate.ps1 cannot be loaded ... running scripts is disabled` (Windows) | Run PowerShell as Administrator once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then try again. |
+| You forgot to activate the environment | If commands fail with "No module named django", run the activate command from Step 3 first (look for `(.venv)` in your prompt). |
+| Port 8000 is already in use | Run on another port: `python manage.py runserver 8001` and open http://127.0.0.1:8001/. |
+| The site shows English on an English browser | Click **العربية** in the top bar to switch to Arabic (Arabic is the default for new visitors). |
+| You want to start fresh | Delete the `db.sqlite3` file, then re-run `migrate` and `seed_caravans`. |
 
 ---
 
 ## Project layout
 
 ```
-config/            settings package (base/dev/prod), urls, wsgi/asgi
+config/            settings (base/dev/prod), urls, wsgi/asgi
 apps/
-  core/            SiteSettings singleton, home/contact, staff dashboard, middleware
-  accounts/        custom User (AbstractUser + phone), auth views
-  caravans/        Amenity, Caravan, CaravanImage, public pages, availability endpoint
-  bookings/        Period, Booking, BookedSlot, services.py (booking engine), payments,
-                   notifications (WhatsApp), management commands
-  reviews/         Review (post-completion, moderated)
-templates/         base.html + per-app templates (RTL-aware)
-locale/ar/         Arabic translation catalog
+  core/            site settings, home/contact, staff dashboard
+  accounts/        user accounts (with phone for WhatsApp)
+  caravans/        caravans, amenities, images, public pages
+  bookings/        the booking engine (services.py), payments, WhatsApp messages
+  reviews/         customer reviews
+templates/         HTML pages (right-to-left aware)
+locale/ar/         Arabic translations
 ```
 
-The booking business logic lives in **`apps/bookings/services.py`** — views call services,
-templates render the result.
+The booking logic lives in **`apps/bookings/services.py`**.
 
 ---
 
-## Domain rules (essentials)
+## How booking works (the essentials)
 
-- **Time slots:** P1 Morning 07:00–11:00, P2 Day 12:00–20:00, P3 Night from 21:00.
-  Book a single period or a full day (all three).
-- **Pricing** (admin-editable in SiteSettings): period 20 OMR, full day 50 OMR, deposit 10 OMR.
-- **No double-booking (3 layers):** atomic `BookedSlot` rows → DB partial unique constraint on
-  `(caravan, date, period) WHERE is_active=True` → transactional `bulk_create` that rolls back
-  the whole booking on any conflict and raises `BookingConflict`.
-- **Hold:** a PENDING booking locks its slots immediately and expires after `hold_minutes`.
-- **Lifecycle:** `PENDING → CONFIRMED | REJECTED | CANCELLED`, `CONFIRMED → CANCELLED | COMPLETED`.
-  Slots are active only while PENDING/CONFIRMED.
-- **Reviews:** allowed only after a booking is COMPLETED, one per booking, hidden until approved.
+- **Time slots:** Morning 07:00–11:00, Day 12:00–20:00, Night from 21:00. Book one period or the
+  full day.
+- **Prices** (editable by staff): period 20 OMR, full day 50 OMR, refundable deposit 10 OMR.
+- **No double-booking:** each booked slot is one row in the database with a unique rule, so the
+  same caravan + date + period can never be booked twice — even if two people try at the same
+  instant.
+- **Hold:** an unconfirmed booking holds its slot for 30 minutes, then it's released.
+- **Reviews:** only after a booking is completed, one per booking, shown after staff approval.
 
 ---
 
-## Tests
+## Running the tests
 
 ```bash
-.venv/bin/python -m pytest          # uses config.settings.test (file-based SQLite)
+pytest
 ```
 
-The suite includes the **concurrency test** (two parallel bookings of the same slot → exactly
-one succeeds, the other raises `BookingConflict`). It requires a file-based test DB (configured
-in `config/settings/test.py`), since in-memory SQLite is not shared across threads.
+This checks everything works, including the important "two people can't book the same slot"
+guarantee. (71 tests.)
 
 ---
 
-## Internationalisation
+## Language (Arabic / English)
 
-Arabic is the default UI language (RTL); English is available via the header toggle.
-`DefaultLanguageMiddleware` pins Arabic for visitors who have not chosen a language (so the
-default does not depend on the browser's `Accept-Language`).
-
-Update translations after changing UI strings:
+The site is **Arabic by default** (right-to-left) with an **English** toggle in the header.
+If you change any text in the code and want to update the Arabic translation:
 
 ```bash
 python manage.py makemessages -l ar --ignore='.venv/*'
@@ -122,68 +225,48 @@ python manage.py makemessages -l ar --ignore='.venv/*'
 python manage.py compilemessages -l ar
 ```
 
-(gettext must be installed: `brew install gettext`.)
+(This needs the `gettext` tool: macOS `brew install gettext`, Ubuntu `sudo apt install gettext`.)
 
 ---
 
-## Management commands
+## Useful commands
 
 ```bash
-python manage.py seed_caravans          # idempotent: SiteSettings + amenities + 10 caravans
-python manage.py release_expired_holds  # free slots of expired PENDING bookings
+python manage.py seed_caravans          # add settings + 10 sample caravans (safe to re-run)
+python manage.py release_expired_holds  # free slots of unconfirmed bookings whose hold expired
+python manage.py createsuperuser        # make another admin/staff user
 ```
 
-**Release expired holds on a schedule** (cron, every 5 minutes):
-
-```cron
-*/5 * * * * cd /srv/caravan_day && /srv/caravan_day/.venv/bin/python manage.py release_expired_holds >> /var/log/caravan/holds.log 2>&1
-```
+In production, run `release_expired_holds` automatically every few minutes (a cron job — see
+[DEPLOYMENT.md](DEPLOYMENT.md)).
 
 ---
 
-## Deferred integrations (extension seams)
+## Not built yet (ready to add later)
 
-These are intentionally **not** implemented, but the seams exist:
+These are intentionally left as clean extension points:
 
-- **Payment gateway (Apple Pay / Thawani / Stripe):** add a `PaymentProvider` in
-  `apps/bookings/payments.py` (override `is_manual=False`, implement `initiate(booking)`).
-- **Automated WhatsApp (Business API / Twilio):** add a `Notifier` in
-  `apps/bookings/notifications.py` and return it from `get_notifier()`. Message templates are
-  already centralised.
-
----
-
-## Deployment (production)
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the full Nginx + gunicorn + SSL guide. In short:
-
-```bash
-export DJANGO_SETTINGS_MODULE=config.settings.prod
-export SECRET_KEY="<a long random value>"
-export ALLOWED_HOSTS="example.com,www.example.com"
-export DB_ENGINE=postgres DB_NAME=... DB_USER=... DB_PASSWORD=... DB_HOST=... DB_PORT=5432
-
-pip install -r requirements.txt "gunicorn>=22.0" "psycopg[binary]>=3.2"
-python manage.py migrate
-python manage.py compilemessages -l ar
-python manage.py collectstatic --noinput
-python manage.py check --deploy        # review warnings
-gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 3
-```
-
-`config/settings/prod.py` turns off DEBUG, requires `SECRET_KEY`/`ALLOWED_HOSTS`, serves static
-files via WhiteNoise, and enables SSL redirect, HSTS, and secure cookies.
+- **Online payment gateway** (Apple Pay / Thawani / Stripe) — add a provider in
+  `apps/bookings/payments.py`.
+- **Automatic WhatsApp sending** (Business API / Twilio) — add a notifier in
+  `apps/bookings/notifications.py`. The message templates are already there.
 
 ---
 
-## Environment variables
+## Putting it online (production)
 
-| Variable | Default | Notes |
+For deploying to a real server (PostgreSQL, gunicorn, Nginx, HTTPS), see the full guide in
+**[DEPLOYMENT.md](DEPLOYMENT.md)**.
+
+---
+
+## Settings reference (`.env`)
+
+| Variable | Default | What it does |
 |---|---|---|
-| `SECRET_KEY` | dev fallback | **Required in prod.** Long random value. |
-| `DEBUG` | `False` (base) | `dev.py` sets True. |
-| `DB_ENGINE` | `sqlite` | Set `postgres` to use PostgreSQL. |
-| `DB_NAME`/`DB_USER`/`DB_PASSWORD`/`DB_HOST`/`DB_PORT` | — | PostgreSQL connection. |
-| `BOOKING_HOLD_MINUTES` | `30` | Seeds `SiteSettings.hold_minutes`. |
-| `ALLOWED_HOSTS` | — | Comma-separated; required in prod. |
-| `SECURE_SSL_REDIRECT` | `True` (prod) | Disable only behind a TLS-terminating proxy without redirect. |
+| `SECRET_KEY` | a dev value | A secret string Django uses for security. **Set a long random one in production.** |
+| `DEBUG` | `True` in dev | Shows detailed errors. Off in production. |
+| `DB_ENGINE` | `sqlite` | Set to `postgres` to use PostgreSQL instead. |
+| `DB_NAME` / `DB_USER` / `DB_PASSWORD` / `DB_HOST` / `DB_PORT` | — | PostgreSQL connection details. |
+| `BOOKING_HOLD_MINUTES` | `30` | How long an unconfirmed booking holds its slot. |
+| `ALLOWED_HOSTS` | — | Your domain(s) in production. |
