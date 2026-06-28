@@ -43,7 +43,7 @@ def test_create_booking_via_web(client, caravan, customer):
     r = client.post(reverse("bookings:create", args=[caravan.slug]), _post_data("P1"))
     booking = Booking.objects.get(user=customer, caravan=caravan)
     assert r.status_code == 302
-    assert r.url == reverse("bookings:detail", args=[booking.pk])
+    assert r.url == reverse("bookings:payment", args=[booking.pk])  # Phase 5: payment step
     assert booking.status == BookingStatus.PENDING
     assert booking.periods == [Period.P1]
     assert booking.hold_expires_at is not None

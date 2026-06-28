@@ -5,6 +5,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .models import BookingType, Period
+from .payments import manual_method_choices
 
 # A single radio group covering both "full day" and the three single periods.
 FULL_DAY = "FULL_DAY"
@@ -44,3 +45,13 @@ class BookingForm(forms.Form):
         if selection == FULL_DAY:
             return BookingType.FULL_DAY, None
         return BookingType.PERIOD, selection
+
+
+class PaymentForm(forms.Form):
+    """Choose a manual payment method (cash / bank transfer)."""
+
+    payment_method = forms.ChoiceField(
+        label=_("Payment method"),
+        choices=manual_method_choices,
+        widget=forms.RadioSelect,
+    )

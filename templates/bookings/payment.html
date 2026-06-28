@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Payment" %} — {% trans "Caravan Day" %}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl px-4 py-8">
+  <h1 class="text-3xl font-extrabold text-stone-900">{% trans "Complete your booking" %}</h1>
+  <p class="mt-1 text-stone-500">{% trans "Choose how you'd like to pay. Your slot is held in the meantime." %}</p>
+
+  <!-- Summary -->
+  <div class="mt-6 rounded-2xl border border-stone-200 bg-white p-5">
+    <div class="flex items-center justify-between">
+      <span class="font-bold text-stone-900">{{ booking.caravan.display_name }}</span>
+      <span class="text-sm text-stone-500">{{ booking.date|date:"Y-m-d" }}</span>
+    </div>
+    <p class="mt-1 text-sm text-stone-500">{% for label in booking.period_labels %}{{ label }}{% if not forloop.last %}، {% endif %}{% endfor %}</p>
+    <div class="mt-3 flex justify-between border-t border-stone-100 pt-3 text-sm">
+      <span class="text-stone-600">{% trans "Total" %} ({% trans "incl. deposit" %})</span>
+      <span class="font-extrabold text-brand-700">{{ booking.total_price|floatformat:3 }} + {{ booking.deposit_amount|floatformat:3 }} {% trans "OMR" %}</span>
+    </div>
+  </div>
+
+  <form method="post" x-data="{ method: '{{ form.payment_method.value|default:'CASH' }}' }" class="mt-6 space-y-5">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="space-y-3">
+      {% for value, label in form.fields.payment_method.choices %}
+        <label class="flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition"
+               :class="method === '{{ value }}' ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-500' : 'border-stone-300 hover:border-stone-400'">
+          <input type="radio" name="payment_method" value="{{ value }}" x-model="method" class="accent-brand-600"
+                 {% if form.payment_method.value == value %}checked{% elif value == 'CASH' and not form.payment_method.value %}checked{% endif %}>
+          <span class="font-medium text-stone-800">
+            {% if value == 'CASH' %}💵 {% else %}🏦 {% endif %}{{ label }}
+          </span>
+        </label>
+      {% endfor %}
+    </div>
+
+    <!-- Bank details, revealed for bank transfer -->
+    <div x-show="method === 'BANK_TRANSFER'" x-cloak class="rounded-xl bg-stone-50 p-4">
+      <h3 class="text-sm font-bold text-stone-700">{% trans "Bank transfer details" %}</h3>
+      {% if bank_details %}
+        <pre class="mt-2 whitespace-pre-wrap font-sans text-sm text-stone-600">{{ bank_details }}</pre>
+      {% else %}
+        <p class="mt-2 text-sm text-stone-500">{% trans "Bank details will be shared on confirmation." %}</p>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="w-full rounded-xl bg-brand-600 px-4 py-3 text-base font-bold text-white hover:bg-brand-700">
+      {% trans "Confirm booking request" %}
+    </button>
+    <p class="text-center text-xs text-stone-400">{% trans "The admin will review and confirm your booking. No online charge is taken now." %}</p>
+  </form>
+</div>
+{% endblock %}

@@ -35,18 +35,35 @@
       <div><dt class="text-stone-500">{% trans "Phone" %}</dt><dd class="font-medium text-stone-800" dir="ltr">{{ booking.customer_phone }}</dd></div>
     </dl>
 
-    {% if booking.status == 'PENDING' %}
-      <div class="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
-        {% if booking.hold_expires_at %}
-          ⏳ {% trans "Your slot is held until" %} {{ booking.hold_expires_at|date:"Y-m-d H:i" }}.
+    {% if is_pending %}
+      <div class="mt-6 space-y-4">
+        <div class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
+          {% if booking.hold_expires_at %}⏳ {% trans "Your slot is held until" %} {{ booking.hold_expires_at|date:"Y-m-d H:i" }}. {% endif %}
+          {% trans "The admin will review and confirm your booking shortly." %}
+        </div>
+
+        <div class="rounded-xl border border-stone-200 p-4 text-sm">
+          <p class="text-stone-600">{% trans "Payment method" %}:
+            <span class="font-medium text-stone-800">{{ booking.get_payment_method_display }}</span>
+            <a href="{% url 'bookings:payment' booking.pk %}" class="ms-2 text-xs text-brand-700 hover:underline">{% trans "change" %}</a>
+          </p>
+          {% if booking.payment_method == 'BANK_TRANSFER' and site.bank_details %}
+            <pre class="mt-2 whitespace-pre-wrap font-sans text-stone-600">{{ site.bank_details }}</pre>
+          {% endif %}
+        </div>
+
+        {% if whatsapp_link %}
+          <a href="{{ whatsapp_link }}" target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 font-bold text-white hover:bg-brand-700">
+            💬 {% trans "Send my booking details on WhatsApp" %}
+          </a>
         {% endif %}
-        {% trans "Choose a payment method to complete your request." %}
-        {# Payment step is wired in Phase 5. #}
       </div>
     {% endif %}
 
     <div class="mt-6 flex gap-3">
       <a href="{% url 'caravans:detail' booking.caravan.slug %}" class="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50">{% trans "Back to caravan" %}</a>
+      <a href="{% url 'accounts:account' %}" class="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50">{% trans "My bookings" %}</a>
     </div>
   </div>
 </div>
