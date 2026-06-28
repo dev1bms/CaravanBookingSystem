@@ -1,0 +1,1197 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-29 00:36+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: apps/accounts/admin.py:13 apps/accounts/admin.py:16
+#: templates/core/contact.html:4 templates/partials/_footer.html:19
+#: templates/partials/_header.html:15 templates/partials/_header.html:54
+msgid "Contact"
+msgstr "اتصل بنا"
+
+#: apps/accounts/forms.py:35 apps/bookings/forms.py:32
+#: templates/bookings/booking_form.html:92
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#: apps/accounts/models.py:17
+msgid "phone number"
+msgstr "رقم الهاتف"
+
+#: apps/accounts/models.py:19 apps/core/models.py:42
+msgid "WhatsApp number"
+msgstr "رقم واتساب"
+
+#: apps/accounts/models.py:22
+msgid "Leave empty to reuse the phone number."
+msgstr "اتركه فارغاً لاستخدام رقم الهاتف."
+
+#: apps/bookings/admin.py:46
+#, python-format
+msgid "%(verb)s %(n)d booking(s)."
+msgstr "%(verb)s %(n)d حجز."
+
+#: apps/bookings/admin.py:48
+msgid "No bookings changed."
+msgstr "لم يتم تغيير أي حجز."
+
+#: apps/bookings/admin.py:51
+msgid "Confirm selected bookings"
+msgstr "تأكيد الحجوزات المحددة"
+
+#: apps/bookings/admin.py:53 apps/bookings/models.py:43
+#: templates/dashboard/home.html:7
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#: apps/bookings/admin.py:56
+msgid "Reject selected bookings"
+msgstr "رفض الحجوزات المحددة"
+
+#: apps/bookings/admin.py:58 apps/bookings/models.py:44
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: apps/bookings/admin.py:61
+msgid "Cancel selected bookings"
+msgstr "إلغاء الحجوزات المحددة"
+
+#: apps/bookings/admin.py:63 apps/bookings/models.py:45
+msgid "Cancelled"
+msgstr "ملغي"
+
+#: apps/bookings/admin.py:66
+msgid "Mark selected bookings completed"
+msgstr "وضع علامة مكتمل على الحجوزات المحددة"
+
+#: apps/bookings/admin.py:68 apps/bookings/models.py:46
+#: templates/dashboard/home.html:8
+msgid "Completed"
+msgstr "مكتمل"
+
+#: apps/bookings/forms.py:16 templates/core/home.html:38
+msgid "Full day (all periods)"
+msgstr "يوم كامل (جميع الفترات)"
+
+#: apps/bookings/forms.py:24 apps/bookings/notifications.py:52
+#: apps/bookings/notifications.py:70 templates/bookings/booking_detail.html:26
+#: templates/bookings/booking_form.html:57
+#: templates/caravans/caravan_list.html:15 templates/dashboard/home.html:21
+msgid "Date"
+msgstr "التاريخ"
+
+#: apps/bookings/forms.py:28 apps/bookings/notifications.py:53
+#: apps/bookings/notifications.py:71 templates/bookings/booking_form.html:70
+msgid "Time slot"
+msgstr "الفترة الزمنية"
+
+#: apps/bookings/forms.py:33 templates/bookings/booking_form.html:98
+msgid "Phone / WhatsApp"
+msgstr "الهاتف / واتساب"
+
+#: apps/bookings/forms.py:38
+msgid "Please choose today or a future date."
+msgstr "يرجى اختيار اليوم أو تاريخ مستقبلي."
+
+#: apps/bookings/forms.py:54 templates/bookings/booking_detail.html:46
+msgid "Payment method"
+msgstr "طريقة الدفع"
+
+#: apps/bookings/models.py:27 templates/caravans/caravan_list.html:23
+msgid "Morning (07:00–11:00)"
+msgstr "صباحاً (07:00–11:00)"
+
+#: apps/bookings/models.py:28 templates/caravans/caravan_list.html:24
+msgid "Day (12:00–20:00)"
+msgstr "نهاراً (12:00–20:00)"
+
+#: apps/bookings/models.py:29 templates/caravans/caravan_list.html:25
+msgid "Night (from 21:00)"
+msgstr "ليلاً (من 21:00)"
+
+#: apps/bookings/models.py:37 templates/caravans/caravan_detail.html:129
+msgid "Single period"
+msgstr "فترة واحدة"
+
+#: apps/bookings/models.py:38 templates/caravans/caravan_detail.html:130
+#: templates/caravans/caravan_list.html:26
+msgid "Full day"
+msgstr "يوم كامل"
+
+#: apps/bookings/models.py:42 templates/dashboard/home.html:6
+#: templates/dashboard/reviews.html:22
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#: apps/bookings/models.py:50
+msgid "Held"
+msgstr "محتجز"
+
+#: apps/bookings/models.py:51
+msgid "Refunded"
+msgstr "مُسترجَع"
+
+#: apps/bookings/models.py:52
+msgid "Forfeited"
+msgstr "مُصادَر"
+
+#: apps/bookings/models.py:56
+msgid "Cash"
+msgstr "نقداً"
+
+#: apps/bookings/models.py:57
+msgid "Bank transfer"
+msgstr "تحويل بنكي"
+
+#: apps/bookings/models.py:59
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+#: apps/bookings/models.py:83 apps/bookings/models.py:244
+msgid "date"
+msgstr "التاريخ"
+
+#: apps/bookings/models.py:85
+msgid "booking type"
+msgstr "نوع الحجز"
+
+#: apps/bookings/models.py:91
+msgid "status"
+msgstr "الحالة"
+
+#: apps/bookings/models.py:97
+msgid "deposit status"
+msgstr "حالة التأمين"
+
+#: apps/bookings/models.py:103
+msgid "total price (OMR)"
+msgstr "السعر الإجمالي (ر.ع)"
+
+#: apps/bookings/models.py:106 apps/core/models.py:35
+msgid "deposit (OMR)"
+msgstr "التأمين (ر.ع)"
+
+#: apps/bookings/models.py:108
+msgid "customer name"
+msgstr "اسم العميل"
+
+#: apps/bookings/models.py:109
+msgid "customer phone"
+msgstr "هاتف العميل"
+
+#: apps/bookings/models.py:111
+msgid "payment method"
+msgstr "طريقة الدفع"
+
+#: apps/bookings/models.py:116
+msgid "hold expires at"
+msgstr "ينتهي الحجز المؤقت في"
+
+#: apps/bookings/models.py:120
+msgid "booking"
+msgstr "حجز"
+
+#: apps/bookings/models.py:121
+msgid "bookings"
+msgstr "الحجوزات"
+
+#: apps/bookings/models.py:245
+msgid "period"
+msgstr "الفترة"
+
+#: apps/bookings/models.py:246 apps/caravans/models.py:62
+#: apps/core/dashboard.py:164
+msgid "active"
+msgstr "نشط"
+
+#: apps/bookings/models.py:249
+msgid "booked slot"
+msgstr "فترة محجوزة"
+
+#: apps/bookings/models.py:250
+msgid "booked slots"
+msgstr "الفترات المحجوزة"
+
+#: apps/bookings/notifications.py:49
+msgid "New booking request — Caravan Day"
+msgstr "طلب حجز جديد — كرفان داي"
+
+#: apps/bookings/notifications.py:50 apps/bookings/notifications.py:68
+#: apps/bookings/notifications.py:82
+msgid "Ref"
+msgstr "المرجع"
+
+#: apps/bookings/notifications.py:51 apps/bookings/notifications.py:69
+#: templates/dashboard/bookings.html:18 templates/dashboard/home.html:20
+msgid "Caravan"
+msgstr "الكرفان"
+
+#: apps/bookings/notifications.py:54 templates/bookings/booking_detail.html:32
+#: templates/bookings/payment.html:19
+msgid "Total"
+msgstr "الإجمالي"
+
+#: apps/bookings/notifications.py:54 apps/bookings/notifications.py:55
+#: templates/accounts/account.html:40
+#: templates/bookings/booking_detail.html:32
+#: templates/bookings/booking_detail.html:33
+#: templates/bookings/booking_form.html:80
+#: templates/bookings/booking_form.html:109
+#: templates/bookings/booking_form.html:113
+#: templates/bookings/booking_form.html:117 templates/bookings/payment.html:20
+#: templates/caravans/caravan_detail.html:129
+#: templates/caravans/caravan_detail.html:130
+#: templates/caravans/caravan_detail.html:131 templates/core/home.html:33
+#: templates/core/home.html:37 templates/core/home.html:41
+msgid "OMR"
+msgstr "ر.ع"
+
+#: apps/bookings/notifications.py:55 templates/accounts/account.html:45
+#: templates/bookings/booking_detail.html:33
+#: templates/dashboard/bookings.html:22
+msgid "Deposit"
+msgstr "التأمين"
+
+#: apps/bookings/notifications.py:56 templates/bookings/payment.html:4
+msgid "Payment"
+msgstr "الدفع"
+
+#: apps/bookings/notifications.py:57 templates/bookings/booking_detail.html:34
+#: templates/dashboard/caravans.html:14 templates/dashboard/customers.html:11
+msgid "Name"
+msgstr "الاسم"
+
+#: apps/bookings/notifications.py:58 templates/accounts/account.html:24
+#: templates/bookings/booking_detail.html:35 templates/core/contact.html:21
+#: templates/dashboard/customers.html:12
+msgid "Phone"
+msgstr "الهاتف"
+
+#: apps/bookings/notifications.py:67
+msgid "Your Caravan Day booking is confirmed ✅"
+msgstr "تم تأكيد حجزك في كرفان داي ✅"
+
+#: apps/bookings/notifications.py:72
+msgid "We look forward to hosting you. See you in Salalah!"
+msgstr "نتطلع لاستضافتك. نراك في صلالة!"
+
+#: apps/bookings/notifications.py:81
+msgid "Update on your Caravan Day booking"
+msgstr "تحديث بخصوص حجزك في كرفان داي"
+
+#: apps/bookings/notifications.py:84
+msgid ""
+"Unfortunately we could not confirm this booking. Any deposit paid will be "
+"returned. Please contact us to find an alternative."
+msgstr ""
+"للأسف لم نتمكن من تأكيد هذا الحجز. سيتم إرجاع أي تأمين مدفوع. يرجى التواصل "
+"معنا لإيجاد بديل."
+
+#: apps/bookings/payments.py:37
+msgid "Pay the amount in cash when you arrive at the caravan."
+msgstr "ادفع المبلغ نقداً عند وصولك إلى الكرفان."
+
+#: apps/bookings/payments.py:45 templates/bookings/payment.html:47
+msgid "Bank details will be shared on confirmation."
+msgstr "ستتم مشاركة تفاصيل البنك عند التأكيد."
+
+#: apps/bookings/services.py:142
+msgid ""
+"Sorry — one or more of those time slots were just booked. Please pick "
+"another."
+msgstr "عذراً — تم حجز واحدة أو أكثر من هذه الفترات للتو. يرجى اختيار غيرها."
+
+#: apps/bookings/views.py:73
+msgid "Your booking is held for you. Next, choose how you'd like to pay."
+msgstr "تم حجز الفترة لك مؤقتاً. التالي، اختر طريقة الدفع."
+
+#: apps/bookings/views.py:118
+msgid ""
+"Booking submitted! Send us your details on WhatsApp to speed up "
+"confirmation."
+msgstr "تم إرسال الحجز! أرسل لنا التفاصيل عبر واتساب لتسريع التأكيد."
+
+#: apps/caravans/admin.py:25
+msgid "Details"
+msgstr "التفاصيل"
+
+#: apps/caravans/admin.py:26 templates/caravans/caravan_detail.html:83
+#: templates/dashboard/caravans.html:15
+msgid "Location"
+msgstr "الموقع"
+
+#: apps/caravans/models.py:21 apps/caravans/models.py:47
+msgid "name (Arabic)"
+msgstr "الاسم (عربي)"
+
+#: apps/caravans/models.py:22 apps/caravans/models.py:48
+msgid "name (English)"
+msgstr "الاسم (إنجليزي)"
+
+#: apps/caravans/models.py:24
+msgid "icon"
+msgstr "أيقونة"
+
+#: apps/caravans/models.py:27
+msgid "Optional emoji or CSS icon class."
+msgstr "رمز تعبيري أو صنف أيقونة CSS اختياري."
+
+#: apps/caravans/models.py:31
+msgid "amenity"
+msgstr "ميزة"
+
+#: apps/caravans/models.py:32 apps/caravans/models.py:60
+msgid "amenities"
+msgstr "المرافق"
+
+#: apps/caravans/models.py:49
+msgid "slug"
+msgstr "المُعرّف"
+
+#: apps/caravans/models.py:50
+msgid "description (Arabic)"
+msgstr "الوصف (عربي)"
+
+#: apps/caravans/models.py:51
+msgid "description (English)"
+msgstr "الوصف (إنجليزي)"
+
+#: apps/caravans/models.py:52
+msgid "location"
+msgstr "الموقع"
+
+#: apps/caravans/models.py:54
+msgid "latitude"
+msgstr "خط العرض"
+
+#: apps/caravans/models.py:57
+msgid "longitude"
+msgstr "خط الطول"
+
+#: apps/caravans/models.py:67
+msgid "caravan"
+msgstr "كرفان"
+
+#: apps/caravans/models.py:68
+msgid "caravans"
+msgstr "الكرفانات"
+
+#: apps/caravans/models.py:113
+msgid "image"
+msgstr "صورة"
+
+#: apps/caravans/models.py:114
+msgid "primary"
+msgstr "رئيسية"
+
+#: apps/caravans/models.py:115
+msgid "display order"
+msgstr "ترتيب العرض"
+
+#: apps/caravans/models.py:118
+msgid "caravan image"
+msgstr "صورة كرفان"
+
+#: apps/caravans/models.py:119
+msgid "caravan images"
+msgstr "صور الكرفانات"
+
+#: apps/core/admin.py:12 templates/dashboard/settings.html:11
+msgid "Pricing (OMR)"
+msgstr "الأسعار (ر.ع)"
+
+#: apps/core/admin.py:13 templates/dashboard/settings.html:20
+msgid "Booking policy"
+msgstr "سياسة الحجز"
+
+#: apps/core/admin.py:15 templates/dashboard/settings.html:29
+msgid "Contact & social"
+msgstr "التواصل والشبكات الاجتماعية"
+
+#: apps/core/dashboard.py:34
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: apps/core/dashboard.py:35 templates/dashboard/caravans.html:16
+#: templates/dashboard/customers.html:14
+msgid "Bookings"
+msgstr "الحجوزات"
+
+#: apps/core/dashboard.py:36 templates/caravans/caravan_detail.html:11
+#: templates/caravans/caravan_list.html:4 templates/dashboard/caravans.html:6
+#: templates/dashboard/home.html:10 templates/partials/_footer.html:18
+#: templates/partials/_header.html:14 templates/partials/_header.html:53
+msgid "Caravans"
+msgstr "الكرفانات"
+
+#: apps/core/dashboard.py:37 templates/dashboard/customers.html:5
+msgid "Customers"
+msgstr "العملاء"
+
+#: apps/core/dashboard.py:38 templates/caravans/caravan_detail.html:101
+msgid "Reviews"
+msgstr "التقييمات"
+
+#: apps/core/dashboard.py:39
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: apps/core/dashboard.py:134 apps/core/dashboard.py:207
+msgid "Unknown action."
+msgstr "إجراء غير معروف."
+
+#: apps/core/dashboard.py:136
+#, python-format
+msgid "Booking #%(pk)s updated."
+msgstr "تم تحديث الحجز رقم %(pk)s."
+
+#: apps/core/dashboard.py:163
+#, python-format
+msgid "%(name)s is now %(state)s."
+msgstr "%(name)s الآن %(state)s."
+
+#: apps/core/dashboard.py:164
+msgid "hidden"
+msgstr "مخفي"
+
+#: apps/core/dashboard.py:210
+msgid "Review updated."
+msgstr "تم تحديث التقييم."
+
+#: apps/core/dashboard.py:226
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+#: apps/core/models.py:23
+msgid "price per period (OMR)"
+msgstr "سعر الفترة (ر.ع)"
+
+#: apps/core/models.py:29
+msgid "price per full day (OMR)"
+msgstr "سعر اليوم الكامل (ر.ع)"
+
+#: apps/core/models.py:43
+msgid "Instagram URL"
+msgstr "رابط إنستغرام"
+
+#: apps/core/models.py:44
+msgid "TikTok URL"
+msgstr "رابط تيك توك"
+
+#: apps/core/models.py:45
+msgid "contact email"
+msgstr "البريد الإلكتروني للتواصل"
+
+#: apps/core/models.py:46
+msgid "contact phone"
+msgstr "هاتف التواصل"
+
+#: apps/core/models.py:48
+msgid "bank transfer details"
+msgstr "تفاصيل التحويل البنكي"
+
+#: apps/core/models.py:50
+msgid "Shown to customers who choose bank transfer."
+msgstr "تظهر للعملاء الذين يختارون التحويل البنكي."
+
+#: apps/core/models.py:55
+msgid "hold window (minutes)"
+msgstr "مدة الحجز المؤقت (دقائق)"
+
+#: apps/core/models.py:57
+msgid "Minutes a PENDING booking holds its slots before release."
+msgstr "عدد الدقائق التي يحتجز فيها الحجز المعلّق فتراته قبل تحريرها."
+
+#: apps/core/models.py:61 apps/core/models.py:62
+msgid "site settings"
+msgstr "إعدادات الموقع"
+
+#: apps/reviews/admin.py:9
+msgid "Approve selected reviews"
+msgstr "اعتماد التقييمات المحددة"
+
+#: apps/reviews/admin.py:12
+#, python-format
+msgid "Approved %(n)d review(s)."
+msgstr "تم اعتماد %(n)d تقييم."
+
+#: apps/reviews/admin.py:15
+msgid "Unapprove selected reviews"
+msgstr "إلغاء اعتماد التقييمات المحددة"
+
+#: apps/reviews/admin.py:18
+#, python-format
+msgid "Unapproved %(n)d review(s)."
+msgstr "تم إلغاء اعتماد %(n)d تقييم."
+
+#: apps/reviews/admin.py:29
+msgid "Author"
+msgstr "الكاتب"
+
+#: apps/reviews/forms.py:21
+msgid "Tell others about your stay…"
+msgstr "أخبر الآخرين عن إقامتك…"
+
+#: apps/reviews/forms.py:29
+msgid "Please give a rating from 1 to 5 stars."
+msgstr "يرجى إعطاء تقييم من 1 إلى 5 نجوم."
+
+#: apps/reviews/models.py:23
+msgid "rating"
+msgstr "التقييم"
+
+#: apps/reviews/models.py:25
+msgid "1 to 5 stars."
+msgstr "من 1 إلى 5 نجوم."
+
+#: apps/reviews/models.py:27
+msgid "comment"
+msgstr "تعليق"
+
+#: apps/reviews/models.py:28
+msgid "approved"
+msgstr "معتمد"
+
+#: apps/reviews/models.py:32
+msgid "review"
+msgstr "تقييم"
+
+#: apps/reviews/models.py:33
+msgid "reviews"
+msgstr "التقييمات"
+
+#: apps/reviews/views.py:32
+msgid "You can review a caravan only after your booking is completed."
+msgstr "يمكنك تقييم الكرفان فقط بعد اكتمال حجزك."
+
+#: apps/reviews/views.py:35
+msgid "You've already reviewed this booking."
+msgstr "لقد قمت بتقييم هذا الحجز مسبقاً."
+
+#: apps/reviews/views.py:59
+msgid "Thanks for your review! It will appear once approved."
+msgstr "شكراً لتقييمك! سيظهر بعد الاعتماد."
+
+#: config/settings/base.py:165
+msgid "Arabic"
+msgstr "العربية"
+
+#: config/settings/base.py:166
+msgid "English"
+msgstr "الإنجليزية"
+
+#: templates/accounts/account.html:4 templates/accounts/account.html:10
+#: templates/partials/_header.html:32 templates/partials/_header.html:56
+msgid "My account"
+msgstr "حسابي"
+
+#: templates/accounts/account.html:4 templates/accounts/login.html:4
+#: templates/accounts/signup.html:4 templates/bookings/booking_detail.html:4
+#: templates/bookings/booking_form.html:4 templates/bookings/payment.html:4
+#: templates/caravans/caravan_detail.html:4
+#: templates/caravans/caravan_list.html:4 templates/core/contact.html:4
+#: templates/dashboard/base_dashboard.html:4 templates/partials/_footer.html:7
+#: templates/partials/_footer.html:44 templates/partials/_header.html:8
+#: templates/reviews/review_form.html:4
+msgid "Caravan Day"
+msgstr "كرفان داي"
+
+#: templates/accounts/account.html:12
+#, python-format
+msgid "Welcome back, %(name)s."
+msgstr "مرحباً بعودتك، %(name)s."
+
+#: templates/accounts/account.html:17
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+#: templates/accounts/account.html:23 templates/accounts/login.html:18
+#: templates/dashboard/customers.html:10
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: templates/accounts/account.html:25 templates/core/contact.html:27
+#: templates/dashboard/customers.html:13
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: templates/accounts/account.html:29
+#: templates/bookings/booking_detail.html:81
+msgid "My bookings"
+msgstr "حجوزاتي"
+
+#: templates/accounts/account.html:53
+msgid "You have no bookings yet."
+msgstr "ليس لديك أي حجوزات بعد."
+
+#: templates/accounts/account.html:54 templates/core/home.html:20
+msgid "Browse caravans"
+msgstr "تصفح الكرفانات"
+
+#: templates/accounts/login.html:4 templates/accounts/login.html:9
+#: templates/accounts/login.html:28 templates/accounts/signup.html:30
+#: templates/partials/_header.html:34 templates/partials/_header.html:58
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: templates/accounts/login.html:10
+msgid "Sign in to manage your bookings."
+msgstr "سجّل الدخول لإدارة حجوزاتك."
+
+#: templates/accounts/login.html:23
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: templates/accounts/login.html:32
+msgid "No account yet?"
+msgstr "ليس لديك حساب؟"
+
+#: templates/accounts/login.html:33
+msgid "Create one"
+msgstr "أنشئ حساباً"
+
+#: templates/accounts/signup.html:4 templates/accounts/signup.html:25
+msgid "Create account"
+msgstr "إنشاء حساب"
+
+#: templates/accounts/signup.html:9
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+#: templates/accounts/signup.html:10
+msgid "Book caravans and track your reservations."
+msgstr "احجز الكرفانات وتابع حجوزاتك."
+
+#: templates/accounts/signup.html:29
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: templates/base.html:7 templates/core/home.html:4
+msgid "Caravan Day — Salalah Khareef"
+msgstr "كرفان داي — خريف صلالة"
+
+#: templates/base.html:8
+msgid "Book caravans for the Salalah Khareef season."
+msgstr "احجز الكرفانات لموسم خريف صلالة."
+
+#: templates/bookings/_availability_hint.html:4
+msgid "Availability on"
+msgstr "التوفر في"
+
+#: templates/bookings/_availability_hint.html:8
+msgid "Booked"
+msgstr "محجوز"
+
+#: templates/bookings/_availability_hint.html:8
+msgid "Available"
+msgstr "متاح"
+
+#: templates/bookings/_availability_hint.html:13
+msgid "Full day is available."
+msgstr "اليوم الكامل متاح."
+
+#: templates/bookings/_availability_hint.html:15
+msgid "Full day is unavailable — some periods are already booked."
+msgstr "اليوم الكامل غير متاح — بعض الفترات محجوزة بالفعل."
+
+#: templates/bookings/_availability_hint.html:19
+#: templates/bookings/booking_form.html:64
+msgid "Pick a date to see availability."
+msgstr "اختر تاريخاً لعرض التوفر."
+
+#: templates/bookings/booking_detail.html:4
+#: templates/bookings/booking_detail.html:11
+msgid "Booking"
+msgstr "الحجز"
+
+#: templates/bookings/booking_detail.html:27
+msgid "Type"
+msgstr "النوع"
+
+#: templates/bookings/booking_detail.html:29
+msgid "Time slot(s)"
+msgstr "الفترات الزمنية"
+
+#: templates/bookings/booking_detail.html:41
+msgid "Your slot is held until"
+msgstr "فترتك محجوزة حتى"
+
+#: templates/bookings/booking_detail.html:42
+msgid "The admin will review and confirm your booking shortly."
+msgstr "سيراجع المسؤول حجزك ويؤكده قريباً."
+
+#: templates/bookings/booking_detail.html:48
+msgid "change"
+msgstr "تغيير"
+
+#: templates/bookings/booking_detail.html:58
+msgid "Send my booking details on WhatsApp"
+msgstr "أرسل تفاصيل حجزي عبر واتساب"
+
+#: templates/bookings/booking_detail.html:68
+msgid "You reviewed this caravan."
+msgstr "لقد قيّمت هذا الكرفان."
+
+#: templates/bookings/booking_detail.html:69
+msgid "pending approval"
+msgstr "بانتظار الاعتماد"
+
+#: templates/bookings/booking_detail.html:73
+msgid "Leave a review"
+msgstr "اكتب تقييماً"
+
+#: templates/bookings/booking_detail.html:80
+msgid "Back to caravan"
+msgstr "العودة إلى الكرفان"
+
+#: templates/bookings/booking_form.html:4
+#: templates/bookings/booking_form.html:10
+#: templates/bookings/booking_form.html:13
+msgid "Book"
+msgstr "احجز"
+
+#: templates/bookings/booking_form.html:14
+msgid ""
+"Choose a date and time slot. Your slot is held while you complete the "
+"booking."
+msgstr "اختر التاريخ والفترة الزمنية. تُحجز فترتك أثناء إكمال الحجز."
+
+#: templates/bookings/booking_form.html:23
+msgid "Other free periods this day:"
+msgstr "فترات أخرى متاحة في هذا اليوم:"
+
+#: templates/bookings/booking_form.html:31
+msgid "Other caravans free then:"
+msgstr "كرفانات أخرى متاحة حينها:"
+
+#: templates/bookings/booking_form.html:108
+msgid "Slot price"
+msgstr "سعر الفترة"
+
+#: templates/bookings/booking_form.html:112
+#: templates/caravans/caravan_detail.html:131 templates/core/home.html:42
+msgid "Refundable deposit"
+msgstr "تأمين قابل للاسترجاع"
+
+#: templates/bookings/booking_form.html:116
+msgid "Total now"
+msgstr "الإجمالي الآن"
+
+#: templates/bookings/booking_form.html:122
+msgid "Hold my slot & continue"
+msgstr "احجز فترتي وتابع"
+
+#: templates/bookings/payment.html:8
+msgid "Complete your booking"
+msgstr "أكمل حجزك"
+
+#: templates/bookings/payment.html:9
+msgid "Choose how you'd like to pay. Your slot is held in the meantime."
+msgstr "اختر طريقة الدفع. تبقى فترتك محجوزة في هذه الأثناء."
+
+#: templates/bookings/payment.html:19
+msgid "incl. deposit"
+msgstr "شامل التأمين"
+
+#: templates/bookings/payment.html:43
+msgid "Bank transfer details"
+msgstr "تفاصيل التحويل البنكي"
+
+#: templates/bookings/payment.html:52
+msgid "Confirm booking request"
+msgstr "تأكيد طلب الحجز"
+
+#: templates/bookings/payment.html:54
+msgid ""
+"The admin will review and confirm your booking. No online charge is taken "
+"now."
+msgstr "سيراجع المسؤول حجزك ويؤكده. لا يتم خصم أي مبلغ إلكترونياً الآن."
+
+#: templates/caravans/caravan_detail.html:61
+msgid "Amenities"
+msgstr "المرافق"
+
+#: templates/caravans/caravan_detail.html:76
+msgid "About this caravan"
+msgstr "عن هذا الكرفان"
+
+#: templates/caravans/caravan_detail.html:92
+msgid "View on map"
+msgstr "عرض على الخريطة"
+
+#: templates/caravans/caravan_detail.html:95
+msgid "Location details available on request."
+msgstr "تفاصيل الموقع متاحة عند الطلب."
+
+#: templates/caravans/caravan_detail.html:116
+#: templates/dashboard/reviews.html:29
+msgid "No reviews yet."
+msgstr "لا توجد تقييمات بعد."
+
+#: templates/caravans/caravan_detail.html:126
+#: templates/partials/_caravan_card.html:45
+msgid "OMR / period"
+msgstr "ر.ع / فترة"
+
+#: templates/caravans/caravan_detail.html:136
+msgid "Check availability & book"
+msgstr "تحقق من التوفر واحجز"
+
+#: templates/caravans/caravan_detail.html:138
+msgid "No charge until the admin confirms your booking."
+msgstr "لا خصم حتى يؤكد المسؤول حجزك."
+
+#: templates/caravans/caravan_list.html:9
+msgid "Our caravans"
+msgstr "كرفاناتنا"
+
+#: templates/caravans/caravan_list.html:10
+msgid "Browse all caravans available for the Khareef season."
+msgstr "تصفح جميع الكرفانات المتاحة لموسم الخريف."
+
+#: templates/caravans/caravan_list.html:20
+msgid "Period"
+msgstr "الفترة"
+
+#: templates/caravans/caravan_list.html:22
+msgid "Any period"
+msgstr "أي فترة"
+
+#: templates/caravans/caravan_list.html:30
+msgid "Search"
+msgstr "بحث"
+
+#: templates/caravans/caravan_list.html:39
+#, python-format
+msgid "Showing caravans available on %(filter_date)s."
+msgstr "عرض الكرفانات المتاحة في %(filter_date)s."
+
+#: templates/caravans/caravan_list.html:40
+msgid "Clear"
+msgstr "مسح"
+
+#: templates/caravans/caravan_list.html:44
+#, python-format
+msgid "%(counter)s caravan"
+msgid_plural "%(counter)s caravans"
+msgstr[0] "%(counter)s كرفان"
+msgstr[1] "كرفان واحد"
+msgstr[2] "كرفانان"
+msgstr[3] "%(counter)s كرفانات"
+msgstr[4] "%(counter)s كرفاناً"
+msgstr[5] "%(counter)s كرفان"
+
+#: templates/caravans/caravan_list.html:52
+msgid "No caravans found."
+msgstr "لم يتم العثور على كرفانات."
+
+#: templates/core/contact.html:9 templates/core/home.html:23
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+#: templates/core/contact.html:10
+msgid ""
+"Questions about a booking or a caravan? Reach out — we usually reply within "
+"the day."
+msgstr "أسئلة حول حجز أو كرفان؟ تواصل معنا — عادةً نرد خلال اليوم."
+
+#: templates/core/contact.html:34
+msgid "Send us a quick message on WhatsApp"
+msgstr "أرسل لنا رسالة سريعة عبر واتساب"
+
+#: templates/core/contact.html:35
+msgid "Type your message…"
+msgstr "اكتب رسالتك…"
+
+#: templates/core/contact.html:38
+msgid "Open WhatsApp"
+msgstr "افتح واتساب"
+
+#: templates/core/home.html:11
+msgid "Salalah Khareef Season"
+msgstr "موسم خريف صلالة"
+
+#: templates/core/home.html:13
+msgid "Your caravan getaway in Salalah"
+msgstr "عطلتك في كرفان بصلالة"
+
+#: templates/core/home.html:16
+msgid ""
+"Pick a caravan and a time slot, book in minutes, and enjoy the green misty "
+"season with family and friends."
+msgstr ""
+"اختر كرفاناً وفترة زمنية، واحجز في دقائق، واستمتع بموسم الخريف الأخضر مع "
+"العائلة والأصدقاء."
+
+#: templates/core/home.html:34
+msgid "Single period (4–8 hrs)"
+msgstr "فترة واحدة (4–8 ساعات)"
+
+#: templates/core/home.html:51
+msgid "Featured caravans"
+msgstr "كرفانات مميزة"
+
+#: templates/core/home.html:52
+msgid "Handpicked spots for the season."
+msgstr "أماكن مختارة بعناية للموسم."
+
+#: templates/core/home.html:54
+msgid "View all"
+msgstr "عرض الكل"
+
+#: templates/core/home.html:65
+msgid "No caravans available yet. Please check back soon."
+msgstr "لا توجد كرفانات متاحة بعد. يرجى العودة قريباً."
+
+#: templates/core/home.html:73
+msgid "How it works"
+msgstr "كيف يعمل"
+
+#: templates/core/home.html:77
+msgid "1. Choose & pick a slot"
+msgstr "1. اختر كرفاناً وفترة"
+
+#: templates/core/home.html:78
+msgid ""
+"Select a caravan, a date, and a morning, day or night period — or the full "
+"day."
+msgstr ""
+"اختر كرفاناً وتاريخاً وفترة صباحية أو نهارية أو ليلية — أو اليوم الكامل."
+
+#: templates/core/home.html:82
+msgid "2. Reserve with a deposit"
+msgstr "2. احجز بتأمين"
+
+#: templates/core/home.html:83
+msgid ""
+"Pay by cash or bank transfer. A refundable deposit secures your booking."
+msgstr "ادفع نقداً أو بتحويل بنكي. تأمين قابل للاسترجاع يضمن حجزك."
+
+#: templates/core/home.html:87
+msgid "3. Get confirmed"
+msgstr "3. احصل على التأكيد"
+
+#: templates/core/home.html:88
+msgid "We confirm your booking and send the details over WhatsApp."
+msgstr "نؤكد حجزك ونرسل التفاصيل عبر واتساب."
+
+#: templates/dashboard/_action.html:6
+msgid "Confirm"
+msgstr "تأكيد"
+
+#: templates/dashboard/_action.html:7
+msgid "Reject"
+msgstr "رفض"
+
+#: templates/dashboard/_action.html:8
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: templates/dashboard/_action.html:9
+msgid "Complete"
+msgstr "إكمال"
+
+#: templates/dashboard/_action.html:10
+msgid "Refund deposit"
+msgstr "استرجاع التأمين"
+
+#: templates/dashboard/_action.html:11
+msgid "Forfeit deposit"
+msgstr "مصادرة التأمين"
+
+#: templates/dashboard/base_dashboard.html:4
+#: templates/partials/_header.html:31
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: templates/dashboard/base_dashboard.html:9
+msgid "Staff dashboard"
+msgstr "لوحة تحكم الموظفين"
+
+#: templates/dashboard/base_dashboard.html:10
+msgid "Django admin"
+msgstr "إدارة Django"
+
+#: templates/dashboard/bookings.html:7
+msgid "All"
+msgstr "الكل"
+
+#: templates/dashboard/bookings.html:19
+msgid "Date / slot"
+msgstr "التاريخ / الفترة"
+
+#: templates/dashboard/bookings.html:20 templates/dashboard/home.html:22
+msgid "Customer"
+msgstr "العميل"
+
+#: templates/dashboard/bookings.html:21 templates/dashboard/caravans.html:17
+#: templates/dashboard/home.html:23
+msgid "Status"
+msgstr "الحالة"
+
+#: templates/dashboard/bookings.html:23 templates/dashboard/caravans.html:18
+msgid "Actions"
+msgstr "الإجراءات"
+
+#: templates/dashboard/bookings.html:54
+msgid "No bookings."
+msgstr "لا توجد حجوزات."
+
+#: templates/dashboard/caravans.html:7
+msgid "Add caravan"
+msgstr "إضافة كرفان"
+
+#: templates/dashboard/caravans.html:28
+msgid "Active"
+msgstr "نشط"
+
+#: templates/dashboard/caravans.html:29
+msgid "Hidden"
+msgstr "مخفي"
+
+#: templates/dashboard/caravans.html:33
+msgid "Edit"
+msgstr "تعديل"
+
+#: templates/dashboard/caravans.html:34
+#: templates/partials/_caravan_card.html:49
+msgid "View"
+msgstr "عرض"
+
+#: templates/dashboard/caravans.html:37
+msgid "Hide"
+msgstr "إخفاء"
+
+#: templates/dashboard/caravans.html:37
+msgid "Show"
+msgstr "إظهار"
+
+#: templates/dashboard/caravans.html:43
+msgid "No caravans yet."
+msgstr "لا توجد كرفانات بعد."
+
+#: templates/dashboard/customers.html:15
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+#: templates/dashboard/customers.html:29
+msgid "No customers yet."
+msgstr "لا يوجد عملاء بعد."
+
+#: templates/dashboard/home.html:9
+msgid "Today"
+msgstr "اليوم"
+
+#: templates/dashboard/home.html:11
+msgid "Reviews to moderate"
+msgstr "تقييمات للمراجعة"
+
+#: templates/dashboard/home.html:14
+msgid "Recent bookings"
+msgstr "أحدث الحجوزات"
+
+#: templates/dashboard/home.html:36
+msgid "No bookings yet."
+msgstr "لا توجد حجوزات بعد."
+
+#: templates/dashboard/home.html:41
+msgid "Manage all bookings"
+msgstr "إدارة جميع الحجوزات"
+
+#: templates/dashboard/reviews.html:5
+msgid "Reviews moderation"
+msgstr "إدارة التقييمات"
+
+#: templates/dashboard/reviews.html:19
+msgid "Approved"
+msgstr "معتمد"
+
+#: templates/dashboard/reviews.html:20
+msgid "Unapprove"
+msgstr "إلغاء الاعتماد"
+
+#: templates/dashboard/reviews.html:23
+msgid "Approve"
+msgstr "اعتماد"
+
+#: templates/dashboard/settings.html:5
+msgid "Pricing & settings"
+msgstr "الأسعار والإعدادات"
+
+#: templates/dashboard/settings.html:37
+msgid "Save settings"
+msgstr "حفظ الإعدادات"
+
+#: templates/partials/_caravan_card.html:43
+msgid "from"
+msgstr "من"
+
+#: templates/partials/_footer.html:10
+msgid ""
+"Book caravans for the Salalah Khareef season — for families, couples and "
+"friends."
+msgstr "احجز الكرفانات لموسم خريف صلالة — للعائلات والأزواج والأصدقاء."
+
+#: templates/partials/_footer.html:15
+msgid "Explore"
+msgstr "استكشف"
+
+#: templates/partials/_footer.html:17 templates/partials/_header.html:13
+#: templates/partials/_header.html:52
+msgid "Home"
+msgstr "الرئيسية"
+
+#: templates/partials/_footer.html:24
+msgid "Get in touch"
+msgstr "تواصل معنا"
+
+#: templates/partials/_footer.html:44
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+#: templates/partials/_header.html:38
+msgid "Book now"
+msgstr "احجز الآن"
+
+#: templates/partials/_header.html:42
+msgid "Menu"
+msgstr "القائمة"
+
+#: templates/reviews/review_form.html:4
+msgid "Write a review"
+msgstr "اكتب تقييماً"
+
+#: templates/reviews/review_form.html:9
+msgid "Review"
+msgstr "تقييم"
+
+#: templates/reviews/review_form.html:10
+msgid "How was your stay? Your review helps other guests."
+msgstr "كيف كانت إقامتك؟ تقييمك يساعد الضيوف الآخرين."
+
+#: templates/reviews/review_form.html:18
+msgid "Rating"
+msgstr "التقييم"
+
+#: templates/reviews/review_form.html:31
+msgid "Comment"
+msgstr "التعليق"
+
+#: templates/reviews/review_form.html:37
+msgid "Submit review"
+msgstr "إرسال التقييم"

@@ -65,6 +65,7 @@ def test_conflict_shows_alternatives(client, caravan, customer):
 
     # Second customer tries the same slot -> conflict page, no new booking.
     client.force_login(customer)
+    client.cookies["django_language"] = "en"  # assert the English conflict message
     r = client.post(reverse("bookings:create", args=[caravan.slug]), _post_data("P1"))
     assert r.status_code == 200
     assert b"just booked" in r.content
@@ -72,6 +73,7 @@ def test_conflict_shows_alternatives(client, caravan, customer):
 
 
 def test_availability_endpoint_reflects_bookings(client, caravan, customer):
+    client.cookies["django_language"] = "en"  # assert English "Available"/"Booked"
     url = reverse("caravans:availability", args=[caravan.slug])
     # Before booking: P1 available.
     r = client.get(url, {"date": BOOKING_DATE.isoformat()})

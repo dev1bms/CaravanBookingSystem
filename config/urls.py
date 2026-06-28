@@ -15,6 +15,7 @@ urlpatterns = [
     path("book/", include("apps.bookings.urls")),
     path("accounts/", include("apps.accounts.urls")),
     path("review/", include("apps.reviews.urls")),
+    path("dashboard/", include("apps.core.dashboard_urls")),
 ]
 
 if settings.DEBUG:

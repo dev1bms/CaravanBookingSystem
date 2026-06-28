@@ -122,13 +122,13 @@
     <aside class="lg:col-span-1">
       <div class="lg:sticky lg:top-20 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
         <div class="flex items-baseline gap-1">
-          <span class="text-3xl font-extrabold text-brand-700">{{ site.price_period|floatformat:3 }}</span>
+          <span class="text-3xl font-extrabold text-brand-700">{{ site.price_period|omr }}</span>
           <span class="text-sm text-stone-500">{% trans "OMR / period" %}</span>
         </div>
         <ul class="mt-4 space-y-2 text-sm text-stone-600">
-          <li class="flex justify-between"><span>{% trans "Single period" %}</span><span class="font-bold">{{ site.price_period|floatformat:3 }} {% trans "OMR" %}</span></li>
-          <li class="flex justify-between"><span>{% trans "Full day" %}</span><span class="font-bold">{{ site.price_full_day|floatformat:3 }} {% trans "OMR" %}</span></li>
-          <li class="flex justify-between text-stone-500"><span>{% trans "Refundable deposit" %}</span><span>{{ site.deposit_amount|floatformat:3 }} {% trans "OMR" %}</span></li>
+          <li class="flex justify-between"><span>{% trans "Single period" %}</span><span class="font-bold">{{ site.price_period|omr }} {% trans "OMR" %}</span></li>
+          <li class="flex justify-between"><span>{% trans "Full day" %}</span><span class="font-bold">{{ site.price_full_day|omr }} {% trans "OMR" %}</span></li>
+          <li class="flex justify-between text-stone-500"><span>{% trans "Refundable deposit" %}</span><span>{{ site.deposit_amount|omr }} {% trans "OMR" %}</span></li>
         </ul>
 
         <a href="{% url 'bookings:create' caravan.slug %}"

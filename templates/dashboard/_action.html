@@ -1,0 +1,14 @@
+{% load i18n %}
+{# Expects: pk, action, cls #}
+<form method="post" action="{% url 'dashboard:booking_action' pk action %}" class="inline">
+  {% csrf_token %}
+  <button type="submit" class="rounded-md {{ cls }} px-2 py-1 text-xs font-bold text-white hover:opacity-90">
+    {% if action == 'confirm' %}{% trans "Confirm" %}
+    {% elif action == 'reject' %}{% trans "Reject" %}
+    {% elif action == 'cancel' %}{% trans "Cancel" %}
+    {% elif action == 'complete' %}{% trans "Complete" %}
+    {% elif action == 'refund' %}{% trans "Refund deposit" %}
+    {% elif action == 'forfeit' %}{% trans "Forfeit deposit" %}
+    {% endif %}
+  </button>
+</form>

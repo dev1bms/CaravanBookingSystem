@@ -30,15 +30,15 @@
 <section class="border-b border-stone-200 bg-white">
   <div class="mx-auto max-w-6xl px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
     <div class="rounded-xl bg-stone-50 p-5">
-      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_period|floatformat:3 }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
+      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_period|omr }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
       <div class="mt-1 text-sm text-stone-500">{% trans "Single period (4–8 hrs)" %}</div>
     </div>
     <div class="rounded-xl bg-stone-50 p-5">
-      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_full_day|floatformat:3 }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
+      <div class="text-2xl font-extrabold text-brand-700">{{ site.price_full_day|omr }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
       <div class="mt-1 text-sm text-stone-500">{% trans "Full day (all periods)" %}</div>
     </div>
     <div class="rounded-xl bg-stone-50 p-5">
-      <div class="text-2xl font-extrabold text-brand-700">{{ site.deposit_amount|floatformat:3 }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
+      <div class="text-2xl font-extrabold text-brand-700">{{ site.deposit_amount|omr }} <span class="text-sm text-stone-500">{% trans "OMR" %}</span></div>
       <div class="mt-1 text-sm text-stone-500">{% trans "Refundable deposit" %}</div>
     </div>
   </div>

@@ -1,6 +1,7 @@
 """Phase 6 — centralised WhatsApp message templating + links (GATE 6)."""
 
 import pytest
+from django.utils.translation import override
 
 from apps.bookings.models import BookingType, PaymentMethod, Period
 from apps.bookings.notifications import (
@@ -40,19 +41,29 @@ def test_wa_me_link_empty_without_number():
 
 
 def test_confirmed_notification(booking):
-    note = get_notifier().booking_confirmed(booking)
+    with override("en"):  # assert the English message deterministically
+        note = get_notifier().booking_confirmed(booking)
+        name = booking.caravan.display_name
     assert note.recipient == "968 9999 8888"
     assert "confirmed" in note.text.lower()
     assert f"#{booking.pk}" in note.text
-    assert booking.caravan.display_name in note.text
+    assert name in note.text
     assert note.link.startswith("https://wa.me/96899998888?text=")
 
 
 def test_rejected_notification(booking):
-    note = get_notifier().booking_rejected(booking)
+    with override("en"):
+        note = get_notifier().booking_rejected(booking)
     assert f"#{booking.pk}" in note.text
     assert "could not confirm" in note.text.lower()
     assert note.link.startswith("https://wa.me/96899998888?text=")
+
+
+def test_message_is_arabic_by_default(booking):
+    """With Arabic active, the message is in Arabic (i18n wired)."""
+    with override("ar"):
+        note = get_notifier().booking_confirmed(booking)
+    assert "تم تأكيد" in note.text  # "confirmed" in Arabic
 
 
 def test_request_link_targets_business_number(booking):

@@ -1,0 +1,39 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+
+{% block dashboard %}
+<h2 class="text-lg font-bold text-stone-900">{% trans "Pricing & settings" %}</h2>
+<form method="post" class="mt-4 max-w-2xl space-y-6">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ form.non_field_errors }}</div>{% endif %}
+
+  <fieldset>
+    <legend class="text-sm font-bold text-stone-700">{% trans "Pricing (OMR)" %}</legend>
+    <div class="mt-2 grid gap-4 sm:grid-cols-3">
+      {% for field in form %}{% if field.name in 'price_period,price_full_day,deposit_amount' %}
+        <div><label for="{{ field.id_for_label }}" class="block text-xs text-stone-500">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="mt-1 text-xs text-red-600">{{ field.errors|striptags }}</p>{% endif %}</div>
+      {% endif %}{% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="text-sm font-bold text-stone-700">{% trans "Booking policy" %}</legend>
+    <div class="mt-2 grid gap-4 sm:grid-cols-3">
+      {% for field in form %}{% if field.name == 'hold_minutes' %}
+        <div><label for="{{ field.id_for_label }}" class="block text-xs text-stone-500">{{ field.label }}</label>{{ field }}</div>
+      {% endif %}{% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="text-sm font-bold text-stone-700">{% trans "Contact & social" %}</legend>
+    <div class="mt-2 grid gap-4 sm:grid-cols-2">
+      {% for field in form %}{% if field.name in 'whatsapp_number,contact_phone,contact_email,instagram_url,tiktok_url,bank_details' %}
+        <div class="{% if field.name == 'bank_details' %}sm:col-span-2{% endif %}"><label for="{{ field.id_for_label }}" class="block text-xs text-stone-500">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="mt-1 text-xs text-red-600">{{ field.errors|striptags }}</p>{% endif %}</div>
+      {% endif %}{% endfor %}
+    </div>
+  </fieldset>
+
+  <button type="submit" class="rounded-xl bg-brand-600 px-6 py-2.5 font-bold text-white hover:bg-brand-700">{% trans "Save settings" %}</button>
+</form>
+{% endblock %}

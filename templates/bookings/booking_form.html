@@ -77,7 +77,7 @@
             <div class="flex items-center justify-between">
               <span class="font-medium text-stone-800">{{ label }}</span>
               <span class="text-sm font-bold text-brand-700">
-                {% if value == 'FULL_DAY' %}{{ site.price_full_day|floatformat:3 }}{% else %}{{ site.price_period|floatformat:3 }}{% endif %} {% trans "OMR" %}
+                {% if value == 'FULL_DAY' %}{{ site.price_full_day|omr }}{% else %}{{ site.price_period|omr }}{% endif %} {% trans "OMR" %}
               </span>
             </div>
           </label>

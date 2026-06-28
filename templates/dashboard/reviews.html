@@ -1,0 +1,32 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+
+{% block dashboard %}
+<h2 class="text-lg font-bold text-stone-900">{% trans "Reviews moderation" %}</h2>
+<div class="mt-4 space-y-3">
+  {% for r in reviews %}
+    <div class="rounded-xl border border-stone-200 bg-white p-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p class="font-bold text-stone-900">{{ r.caravan.name_en }}
+            <span class="ms-2 text-amber-500">{% for s in "12345"|make_list %}{% if forloop.counter <= r.rating %}★{% else %}<span class="text-stone-300">★</span>{% endif %}{% endfor %}</span>
+          </p>
+          <p class="text-xs text-stone-400">{{ r.booking.user.get_username }} · {{ r.created_at|date:"Y-m-d" }}</p>
+          {% if r.comment %}<p class="mt-2 text-sm text-stone-600">{{ r.comment }}</p>{% endif %}
+        </div>
+        <div class="flex items-center gap-2">
+          {% if r.is_approved %}
+            <span class="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700">{% trans "Approved" %}</span>
+            <form method="post" action="{% url 'dashboard:review_action' r.pk 'unapprove' %}">{% csrf_token %}<button class="rounded-md bg-stone-500 px-3 py-1 text-xs font-bold text-white">{% trans "Unapprove" %}</button></form>
+          {% else %}
+            <span class="rounded-full bg-amber-50 px-2 py-1 text-xs text-amber-700">{% trans "Pending" %}</span>
+            <form method="post" action="{% url 'dashboard:review_action' r.pk 'approve' %}">{% csrf_token %}<button class="rounded-md bg-emerald-600 px-3 py-1 text-xs font-bold text-white">{% trans "Approve" %}</button></form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="rounded-xl border border-dashed border-stone-300 p-8 text-center text-stone-400">{% trans "No reviews yet." %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

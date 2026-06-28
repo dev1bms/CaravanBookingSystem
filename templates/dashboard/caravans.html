@@ -1,0 +1,48 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+
+{% block dashboard %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <h2 class="text-lg font-bold text-stone-900">{% trans "Caravans" %}</h2>
+  <a href="{% url 'admin:caravans_caravan_add' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white hover:bg-brand-700">+ {% trans "Add caravan" %}</a>
+</div>
+
+<div class="mt-4 overflow-x-auto rounded-xl border border-stone-200">
+  <table class="min-w-full divide-y divide-stone-200 text-sm">
+    <thead class="bg-stone-50 text-xs uppercase text-stone-500">
+      <tr>
+        <th class="px-3 py-2 text-start">{% trans "Name" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Location" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Bookings" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Status" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Actions" %}</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-stone-100">
+      {% for c in caravans %}
+        <tr class="hover:bg-stone-50">
+          <td class="px-3 py-3"><div class="font-medium text-stone-800">{{ c.name_en }}</div><div class="text-xs text-stone-400">{{ c.name }}</div></td>
+          <td class="px-3 py-3">{{ c.location|default:"—" }}</td>
+          <td class="px-3 py-3">{{ c.booking_count }}</td>
+          <td class="px-3 py-3">
+            {% if c.is_active %}<span class="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700">{% trans "Active" %}</span>
+            {% else %}<span class="rounded-full bg-stone-100 px-2 py-1 text-xs text-stone-500">{% trans "Hidden" %}</span>{% endif %}
+          </td>
+          <td class="px-3 py-3">
+            <div class="flex flex-wrap gap-1">
+              <a href="{% url 'admin:caravans_caravan_change' c.pk %}" class="rounded-md bg-stone-700 px-2 py-1 text-xs font-bold text-white">{% trans "Edit" %}</a>
+              <a href="{% url 'caravans:detail' c.slug %}" class="rounded-md border border-stone-300 px-2 py-1 text-xs font-medium">{% trans "View" %}</a>
+              <form method="post" action="{% url 'dashboard:caravan_toggle' c.pk %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="rounded-md bg-amber-600 px-2 py-1 text-xs font-bold text-white">{% if c.is_active %}{% trans "Hide" %}{% else %}{% trans "Show" %}{% endif %}</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="px-4 py-6 text-center text-stone-400">{% trans "No caravans yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

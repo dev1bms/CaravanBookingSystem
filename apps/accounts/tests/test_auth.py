@@ -77,6 +77,7 @@ def test_login_and_logout(client):
 
 def test_register_book_then_see_in_account(client, caravan):
     """GATE 4: register -> book -> the booking shows in the customer area."""
+    client.cookies["django_language"] = "en"  # assert English status labels
     _signup(client)  # registered + logged in
     r = client.post(
         reverse("bookings:create", args=[caravan.slug]),
@@ -91,6 +92,6 @@ def test_register_book_then_see_in_account(client, caravan):
 
     page = client.get(reverse("accounts:account"))
     assert page.status_code == 200
-    assert "كرفان الحساب".encode() in page.content  # caravan (Arabic) listed
-    assert b"Pending" in page.content               # status shown
-    assert b"Held" in page.content                  # deposit status shown
+    assert b"Account Caravan" in page.content  # caravan (English, cookie=en) listed
+    assert b"Pending" in page.content          # status shown
+    assert b"Held" in page.content             # deposit status shown

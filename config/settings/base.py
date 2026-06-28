@@ -73,6 +73,9 @@ AUTH_USER_MODEL = "accounts.User"
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # Pin Arabic as the default unless the visitor chose a language (must run
+    # before LocaleMiddleware).
+    "apps.core.middleware.DefaultLanguageMiddleware",
     # LocaleMiddleware must sit after Session and before Common for i18n.
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -98,6 +101,8 @@ TEMPLATES = [
                 # Exposes the SiteSettings singleton to every template as `site`.
                 "apps.core.context_processors.site_settings",
             ],
+            # Make the `omr` money filter available without {% load %}.
+            "builtins": ["apps.core.templatetags.money_tags"],
         },
     },
 ]

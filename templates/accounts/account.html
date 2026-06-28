@@ -37,7 +37,7 @@
               <p class="mt-0.5 text-sm text-stone-500">
                 {{ booking.date|date:"Y-m-d" }} ·
                 {% for label in booking.period_labels %}{{ label }}{% if not forloop.last %}، {% endif %}{% endfor %}
-                · {{ booking.total_price|floatformat:3 }} {% trans "OMR" %}
+                · {{ booking.total_price|omr }} {% trans "OMR" %}
               </p>
             </div>
             <div class="text-end">

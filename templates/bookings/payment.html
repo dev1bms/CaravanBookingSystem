@@ -17,7 +17,7 @@
     <p class="mt-1 text-sm text-stone-500">{% for label in booking.period_labels %}{{ label }}{% if not forloop.last %}، {% endif %}{% endfor %}</p>
     <div class="mt-3 flex justify-between border-t border-stone-100 pt-3 text-sm">
       <span class="text-stone-600">{% trans "Total" %} ({% trans "incl. deposit" %})</span>
-      <span class="font-extrabold text-brand-700">{{ booking.total_price|floatformat:3 }} + {{ booking.deposit_amount|floatformat:3 }} {% trans "OMR" %}</span>
+      <span class="font-extrabold text-brand-700">{{ booking.total_price|omr }} + {{ booking.deposit_amount|omr }} {% trans "OMR" %}</span>
     </div>
   </div>
 

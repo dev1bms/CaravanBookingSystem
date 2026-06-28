@@ -1,0 +1,67 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+
+{% block dashboard %}
+<!-- Status filter -->
+<div class="flex flex-wrap gap-2 text-sm">
+  <a href="{% url 'dashboard:bookings' %}" class="rounded-full px-3 py-1 {% if not current_status %}bg-stone-800 text-white{% else %}bg-stone-100 text-stone-600{% endif %}">{% trans "All" %}</a>
+  {% for value, label in status_choices %}
+    <a href="?status={{ value }}" class="rounded-full px-3 py-1 {% if current_status == value %}bg-stone-800 text-white{% else %}bg-stone-100 text-stone-600{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="mt-4 overflow-x-auto rounded-xl border border-stone-200">
+  <table class="min-w-full divide-y divide-stone-200 text-sm">
+    <thead class="bg-stone-50 text-xs uppercase text-stone-500">
+      <tr>
+        <th class="px-3 py-2 text-start">#</th>
+        <th class="px-3 py-2 text-start">{% trans "Caravan" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Date / slot" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Customer" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Status" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Deposit" %}</th>
+        <th class="px-3 py-2 text-start">{% trans "Actions" %}</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-stone-100">
+      {% for b in bookings %}
+        <tr class="hover:bg-stone-50 align-top">
+          <td class="px-3 py-3"><a href="{% url 'bookings:detail' b.pk %}" class="text-brand-700">#{{ b.pk }}</a></td>
+          <td class="px-3 py-3">{{ b.caravan.name_en }}</td>
+          <td class="px-3 py-3">{{ b.date|date:"Y-m-d" }}<br><span class="text-xs text-stone-400">{{ b.get_booking_type_display }}</span></td>
+          <td class="px-3 py-3">{{ b.customer_name }}<br><span class="text-xs text-stone-400" dir="ltr">{{ b.customer_phone }}</span></td>
+          <td class="px-3 py-3">{% include "partials/_status_badge.html" with status=b.status label=b.get_status_display %}</td>
+          <td class="px-3 py-3 text-xs">{{ b.get_deposit_status_display }}</td>
+          <td class="px-3 py-3">
+            <div class="flex flex-wrap gap-1">
+              {% if b.status == 'PENDING' %}
+                {% include "dashboard/_action.html" with pk=b.pk action="confirm" cls="bg-emerald-600" %}
+                {% include "dashboard/_action.html" with pk=b.pk action="reject" cls="bg-red-600" %}
+                {% include "dashboard/_action.html" with pk=b.pk action="cancel" cls="bg-stone-500" %}
+              {% elif b.status == 'CONFIRMED' %}
+                {% include "dashboard/_action.html" with pk=b.pk action="complete" cls="bg-brand-600" %}
+                {% include "dashboard/_action.html" with pk=b.pk action="cancel" cls="bg-stone-500" %}
+              {% elif b.status == 'COMPLETED' and b.deposit_status == 'HELD' %}
+                {% include "dashboard/_action.html" with pk=b.pk action="refund" cls="bg-emerald-600" %}
+                {% include "dashboard/_action.html" with pk=b.pk action="forfeit" cls="bg-amber-600" %}
+              {% else %}
+                <span class="text-xs text-stone-400">—</span>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="px-4 py-6 text-center text-stone-400">{% trans "No bookings." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if is_paginated %}
+  <div class="mt-4 flex gap-2 text-sm">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}" class="rounded-lg border px-3 py-1">←</a>{% endif %}
+    <span class="px-3 py-1 text-stone-500">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}" class="rounded-lg border px-3 py-1">→</a>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

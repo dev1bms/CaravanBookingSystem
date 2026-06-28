@@ -203,6 +203,28 @@ class Booking(models.Model):
             self._deactivate_slots()
         return self
 
+    # -- deposit lifecycle (§2.6) ---------------------------------------- #
+    def _require_completed_for_deposit(self) -> None:
+        if self.status != BookingStatus.COMPLETED:
+            raise InvalidTransition(
+                f"Deposit can only be settled after the booking is COMPLETED "
+                f"(booking #{self.pk} is '{self.status}')."
+            )
+
+    def refund_deposit(self) -> "Booking":
+        """HELD → REFUNDED (clean, after COMPLETED)."""
+        self._require_completed_for_deposit()
+        self.deposit_status = DepositStatus.REFUNDED
+        self.save(update_fields=["deposit_status"])
+        return self
+
+    def forfeit_deposit(self) -> "Booking":
+        """HELD → FORFEITED (damage, after COMPLETED)."""
+        self._require_completed_for_deposit()
+        self.deposit_status = DepositStatus.FORFEITED
+        self.save(update_fields=["deposit_status"])
+        return self
+
 
 class BookedSlot(models.Model):
     """One atomic (caravan, date, period) reservation row.

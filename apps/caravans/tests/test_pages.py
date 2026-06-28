@@ -60,3 +60,10 @@ def test_language_switch_to_english(client, caravan):
     r = client.get(reverse("caravans:list"))
     assert b'dir="ltr"' in r.content
     assert b"Test Caravan" in r.content  # English name after switch
+
+
+def test_arabic_is_default(client, caravan):
+    """No language cookie -> Arabic RTL UI with Arabic translations (GATE 8)."""
+    r = client.get(reverse("caravans:list"))
+    assert b'dir="rtl"' in r.content
+    assert "كرفاناتنا".encode() in r.content  # "Our caravans" translated to Arabic

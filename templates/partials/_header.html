@@ -28,6 +28,7 @@
 
         <!-- Account -->
         {% if user.is_authenticated %}
+          {% if user.is_staff %}<a href="{% url 'dashboard:home' %}" class="hidden sm:inline-block text-sm font-medium text-brand-700 hover:underline">{% trans "Dashboard" %}</a>{% endif %}
           <a href="{% url 'accounts:account' %}" class="hidden sm:inline-block text-sm font-medium hover:text-brand-700">{% trans "My account" %}</a>
         {% else %}
           <a href="{% url 'accounts:login' %}" class="hidden sm:inline-block text-sm font-medium hover:text-brand-700">{% trans "Sign in" %}</a>
