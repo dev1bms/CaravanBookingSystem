@@ -1,0 +1,27 @@
+# Optional: PostgreSQL for local development.
+# The default dev setup uses SQLite (no Docker needed). To develop against
+# Postgres instead, run `docker compose up -d` and set these in your .env:
+#
+#   DB_ENGINE=postgres
+#   DB_NAME=caravan_day
+#   DB_USER=caravan
+#   DB_PASSWORD=caravan
+#   DB_HOST=127.0.0.1
+#   DB_PORT=5432
+#
+# Then: pip install "psycopg[binary]" && python manage.py migrate
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: caravan_day
+      POSTGRES_USER: caravan
+      POSTGRES_PASSWORD: caravan
+    ports:
+      - "5432:5432"
+    volumes:
+      - caravan_pgdata:/var/lib/postgresql/data
+
+volumes:
+  caravan_pgdata:
