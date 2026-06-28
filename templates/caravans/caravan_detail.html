@@ -131,8 +131,7 @@
           <li class="flex justify-between text-stone-500"><span>{% trans "Refundable deposit" %}</span><span>{{ site.deposit_amount|floatformat:3 }} {% trans "OMR" %}</span></li>
         </ul>
 
-        {# Booking flow (Flow B) is wired in Phase 3; this links to /book/<slug>/ then. #}
-        <a href="/book/{{ caravan.slug }}/"
+        <a href="{% url 'bookings:create' caravan.slug %}"
            class="mt-6 block w-full rounded-xl bg-brand-600 px-4 py-3 text-center text-base font-bold text-white hover:bg-brand-700">
           {% trans "Check availability & book" %}
         </a>

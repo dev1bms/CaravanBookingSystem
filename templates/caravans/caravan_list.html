@@ -20,10 +20,10 @@
         <span class="text-xs font-medium text-stone-600">{% trans "Period" %}</span>
         <select name="period" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-brand-500">
           <option value="">{% trans "Any period" %}</option>
-          <option value="P1">{% trans "Morning (07:00–11:00)" %}</option>
-          <option value="P2">{% trans "Day (12:00–20:00)" %}</option>
-          <option value="P3">{% trans "Night (from 21:00)" %}</option>
-          <option value="FULL_DAY">{% trans "Full day" %}</option>
+          <option value="P1" {% if filter_period == 'P1' %}selected{% endif %}>{% trans "Morning (07:00–11:00)" %}</option>
+          <option value="P2" {% if filter_period == 'P2' %}selected{% endif %}>{% trans "Day (12:00–20:00)" %}</option>
+          <option value="P3" {% if filter_period == 'P3' %}selected{% endif %}>{% trans "Night (from 21:00)" %}</option>
+          <option value="FULL_DAY" {% if filter_period == 'FULL_DAY' %}selected{% endif %}>{% trans "Full day" %}</option>
         </select>
       </label>
       <button type="submit" class="rounded-lg bg-brand-600 px-6 py-2 text-sm font-bold text-white hover:bg-brand-700">
@@ -34,6 +34,12 @@
 </section>
 
 <section class="mx-auto max-w-6xl px-4 py-10">
+  {% if filter_date and filter_period %}
+    <p class="mb-4 rounded-lg bg-brand-50 px-4 py-2 text-sm text-brand-800">
+      {% blocktrans %}Showing caravans available on {{ filter_date }}.{% endblocktrans %}
+      <a href="{% url 'caravans:list' %}" class="ms-2 font-bold underline">{% trans "Clear" %}</a>
+    </p>
+  {% endif %}
   {% if caravans %}
     <p class="mb-6 text-sm text-stone-500">{% blocktrans count counter=caravans|length %}{{ counter }} caravan{% plural %}{{ counter }} caravans{% endblocktrans %}</p>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

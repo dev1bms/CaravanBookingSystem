@@ -12,10 +12,10 @@ urlpatterns = [
     # Public site.
     path("", include("apps.core.urls")),
     path("caravans/", include("apps.caravans.urls")),
+    path("book/", include("apps.bookings.urls")),
 ]
 
 # Wired in later phases:
-#   path("book/", include("apps.bookings.urls")),       # Phase 3
 #   path("accounts/", include("apps.accounts.urls")),   # Phase 4
 
 if settings.DEBUG:

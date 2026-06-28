@@ -148,6 +148,11 @@ class Booking(models.Model):
             .values_list("period", flat=True)
         )
 
+    @property
+    def period_labels(self) -> list[str]:
+        """Human-readable labels for this booking's periods."""
+        return [str(Period(code).label) for code in self.periods]
+
     # -- lifecycle (§2.5) ------------------------------------------------- #
     def _require_status(self, *allowed: str) -> None:
         if self.status not in allowed:
