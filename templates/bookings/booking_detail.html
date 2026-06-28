@@ -61,6 +61,21 @@
       </div>
     {% endif %}
 
+    {% if booking.status == 'COMPLETED' %}
+      <div class="mt-6">
+        {% if booking.review %}
+          <div class="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">
+            ⭐ {% trans "You reviewed this caravan." %}
+            {% if not booking.review.is_approved %}<span class="text-emerald-600">({% trans "pending approval" %})</span>{% endif %}
+          </div>
+        {% else %}
+          <a href="{% url 'reviews:create' booking.pk %}" class="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 font-bold text-white hover:bg-brand-700">
+            ⭐ {% trans "Leave a review" %}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
     <div class="mt-6 flex gap-3">
       <a href="{% url 'caravans:detail' booking.caravan.slug %}" class="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50">{% trans "Back to caravan" %}</a>
       <a href="{% url 'accounts:account' %}" class="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50">{% trans "My bookings" %}</a>

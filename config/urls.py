@@ -14,6 +14,7 @@ urlpatterns = [
     path("caravans/", include("apps.caravans.urls")),
     path("book/", include("apps.bookings.urls")),
     path("accounts/", include("apps.accounts.urls")),
+    path("review/", include("apps.reviews.urls")),
 ]
 
 if settings.DEBUG:
